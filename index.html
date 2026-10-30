@@ -1,0 +1,1556 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Redactor y Compresor de Fotos para Pasaporte</title>
+
+  <meta name="description" content="Recorta, ajusta y comprime fotografías para pasaporte, cédula y carnet. Herramienta gratuita y segura en línea.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      transition: all .25s ease;
+    }
+
+    .drop-zone.dragover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      transform: scale(1.01);
+    }
+
+    .preset {
+      transition: all .2s ease;
+    }
+
+    .preset:hover {
+      border-color: #818cf8;
+      transform: translateY(-2px);
+    }
+
+    .preset.active {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      color: #4338ca;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, .08);
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    input[type="range"] {
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+
+    details summary {
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-icon {
+      transition: transform .2s ease;
+    }
+
+    section[id] {
+      scroll-margin-top: 100px;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <div class="h-[76px] flex items-center justify-between">
+
+        <!-- LOGOTIPO -->
+        <a href="#" class="flex items-center gap-3 group">
+
+          <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition duration-300">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+              width="27" height="27" viewBox="0 0 24 24"
+              fill="none" stroke="white" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M7 5l1.5-2h7L17 5"/>
+              <path d="M19 8h.01"/>
+
+            </svg>
+
+            <div class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></div>
+
+          </div>
+
+          <div class="flex flex-col">
+
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Foto<span class="text-indigo-600">Perfecta</span>
+            </span>
+
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[1.5px] text-slate-500 mt-1">
+              Editor y Compresor de Fotos
+            </span>
+
+          </div>
+
+        </a>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="hidden md:flex items-center gap-7">
+
+          <a href="#herramienta" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition">
+            Editor de fotografías
+          </a>
+
+          <a href="#instrucciones" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition">
+            Cómo funciona
+          </a>
+
+          <a href="#preguntas" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition">
+            Preguntas frecuentes
+          </a>
+
+        </nav>
+
+        <!-- ETIQUETA -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-100">
+
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+
+          <span class="text-xs font-bold text-emerald-700">
+            100 % Gratis
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <main class="max-w-6xl mx-auto px-4 py-9 sm:px-6">
+
+    <!-- PRESENTACIÓN -->
+    <section class="text-center mb-9">
+
+      <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold mb-4">
+
+        <span>✦</span>
+        HERRAMIENTA GRATUITA EN LÍNEA
+
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+
+        Redactor y Compresor de
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600">
+          Fotos para Pasaporte
+        </span>
+
+      </h1>
+
+      <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+
+        Recorta, ajusta y comprime tus fotografías al tamaño que necesitas.
+        Prepara imágenes para pasaporte, documentos de identidad y carnés
+        de manera rápida, sencilla y segura.
+
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-5 text-xs text-slate-500">
+
+        <span>✓ Sin registro</span>
+        <span>✓ Sin marcas de agua</span>
+        <span>✓ Procesamiento privado</span>
+
+      </div>
+
+    </section>
+
+
+    <!-- HERRAMIENTA PRINCIPAL -->
+    <section id="herramienta" class="grid lg:grid-cols-2 gap-6">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+
+        <div class="flex items-center gap-3 mb-5">
+
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+            01
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">
+              Sube tu fotografía
+            </h2>
+            <p class="text-xs text-slate-500">
+              Selecciona una imagen desde tu dispositivo.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- ZONA DE CARGA -->
+        <div id="dropZone" class="drop-zone rounded-2xl p-8 text-center cursor-pointer hover:bg-slate-50">
+
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-violet-100 flex items-center justify-center mx-auto mb-4">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+
+              <path d="M12 16V4"/>
+              <path d="m7 9 5-5 5 5"/>
+              <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+
+            </svg>
+
+          </div>
+
+          <h3 class="font-bold text-slate-800 text-lg">
+            Arrastra y suelta tu fotografía
+          </h3>
+
+          <p class="text-sm text-slate-400 my-2">
+            o selecciona una imagen desde tu dispositivo
+          </p>
+
+          <button type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-md shadow-indigo-500/20 transition">
+            Seleccionar fotografía
+          </button>
+
+          <p class="text-xs text-slate-400 mt-4">
+            Formatos admitidos: JPG, JPEG y PNG · Máximo 20 MB
+          </p>
+
+          <input type="file" id="fileInput" accept="image/png,image/jpeg" class="hidden">
+
+        </div>
+
+
+        <!-- INFORMACIÓN DEL ARCHIVO -->
+        <div id="fileInfo" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
+
+          <div class="flex items-center gap-3">
+
+            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-xl">
+              🖼️
+            </div>
+
+            <div class="min-w-0 flex-1">
+
+              <p id="fileName" class="font-semibold text-sm text-slate-800 break-all"></p>
+
+              <p id="fileSize" class="text-xs text-slate-500 mt-1"></p>
+
+            </div>
+
+            <button id="removeImageBtn" type="button" class="text-xs font-semibold text-red-500 hover:text-red-700">
+              Eliminar
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- VISTA PREVIA -->
+        <div class="mt-7">
+
+          <div class="flex items-center justify-between mb-3">
+
+            <h3 class="font-bold text-slate-900">
+              Vista previa de la fotografía
+            </h3>
+
+            <span class="text-xs text-indigo-600 font-semibold">
+              Vista en tiempo real
+            </span>
+
+          </div>
+
+          <div class="bg-slate-100 rounded-2xl min-h-72 flex items-center justify-center p-5 overflow-hidden">
+
+            <div id="previewPlaceholder" class="text-center text-slate-400">
+
+              <div class="text-5xl mb-3">👤</div>
+
+              <p class="font-medium">
+                Tu fotografía aparecerá aquí
+              </p>
+
+              <p class="text-xs mt-1">
+                Primero selecciona una imagen.
+              </p>
+
+            </div>
+
+            <canvas id="previewCanvas" class="hidden rounded-lg shadow-lg"></canvas>
+
+          </div>
+
+          <p class="text-xs text-slate-400 mt-3 text-center">
+            La imagen original no se modifica.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COLUMNA DERECHA -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+
+        <div class="flex items-center gap-3 mb-6">
+
+          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold">
+            02
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">
+              Configura tu fotografía
+            </h2>
+            <p class="text-xs text-slate-500">
+              Selecciona las dimensiones y el tamaño del archivo.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- SELECCIÓN DEL TAMAÑO -->
+        <div>
+
+          <label class="font-bold text-sm text-slate-800 block mb-3">
+            Seleccionar tamaño de fotografía
+          </label>
+
+          <div class="grid gap-3">
+
+            <button type="button" class="preset active border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="0.7777778" data-name="Pasaporte estándar">
+
+              <div class="flex justify-between items-center">
+
+                <div>
+                  <p class="font-bold text-sm">
+                    Pasaporte estándar
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">
+                    35 × 45 mm
+                  </p>
+                </div>
+
+                <div class="w-8 h-10 border-2 border-current rounded-sm flex items-center justify-center">
+                  <span class="text-lg">👤</span>
+                </div>
+
+              </div>
+
+            </button>
+
+
+            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="1" data-name="Pasaporte de Estados Unidos y Latinoamérica">
+
+              <div class="flex justify-between items-center">
+
+                <div>
+                  <p class="font-bold text-sm">
+                    Pasaporte de Estados Unidos y Latinoamérica
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">
+                    51 × 51 mm · 2 × 2 pulgadas
+                  </p>
+                </div>
+
+                <div class="w-9 h-9 border-2 border-current rounded-sm flex items-center justify-center">
+                  <span class="text-lg">👤</span>
+                </div>
+
+              </div>
+
+            </button>
+
+
+            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="0.75" data-name="Fotografía de cédula o carné">
+
+              <div class="flex justify-between items-center">
+
+                <div>
+                  <p class="font-bold text-sm">
+                    Fotografía de cédula o carné
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">
+                    30 × 40 mm
+                  </p>
+                </div>
+
+                <div class="w-8 h-10 border-2 border-current rounded-sm flex items-center justify-center">
+                  <span class="text-lg">👤</span>
+                </div>
+
+              </div>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- AJUSTE DE POSICIÓN -->
+        <div class="mt-7">
+
+          <label for="positionSlider" class="font-bold text-sm text-slate-800 block mb-3">
+            Ajustar la posición vertical
+          </label>
+
+          <input type="range" id="positionSlider" min="0" max="100" value="50" class="w-full">
+
+          <div class="flex justify-between text-xs text-slate-400 mt-2">
+            <span>Parte superior</span>
+            <span>Centro</span>
+            <span>Parte inferior</span>
+          </div>
+
+          <p class="text-xs text-slate-400 mt-2">
+            Desliza para ajustar el encuadre de tu fotografía.
+          </p>
+
+        </div>
+
+
+        <!-- COMPRESIÓN -->
+        <div class="mt-7">
+
+          <label for="targetSize" class="font-bold text-sm text-slate-800 block mb-3">
+            Seleccionar tamaño máximo del archivo
+          </label>
+
+          <select id="targetSize" class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+
+            <option value="50">Menos de 50 KB</option>
+            <option value="100" selected>Menos de 100 KB</option>
+            <option value="200">Menos de 200 KB</option>
+
+          </select>
+
+          <p class="text-xs text-slate-400 mt-2">
+            La herramienta intentará reducir el archivo hasta alcanzar
+            el límite seleccionado.
+          </p>
+
+        </div>
+
+
+        <!-- FORMATO -->
+        <div class="mt-6">
+
+          <label for="outputFormat" class="font-bold text-sm text-slate-800 block mb-3">
+            Seleccionar formato de descarga
+          </label>
+
+          <select id="outputFormat" class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+
+            <option value="image/jpeg" selected>JPG – Calidad optimizada</option>
+            <option value="image/png">PNG – Calidad sin pérdida</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- BOTÓN DE DESCARGA -->
+        <button id="downloadBtn" type="button" disabled class="w-full mt-8 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/20 transition duration-300">
+
+          <span id="buttonText">
+            ↓ Comprimir y descargar
+          </span>
+
+        </button>
+
+
+        <!-- MENSAJE DE ESTADO -->
+        <p id="status" role="status" aria-live="polite" class="text-sm text-center mt-4 text-slate-500"></p>
+
+
+        <!-- RESULTADO -->
+        <div id="resultInfo" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+
+          <div class="flex gap-2 items-center">
+
+            <span class="text-xl">✓</span>
+
+            <p class="font-bold text-emerald-800">
+              ¡Fotografía procesada correctamente!
+            </p>
+
+          </div>
+
+          <p id="resultDetails" class="text-sm text-emerald-700 mt-2"></p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INSTRUCCIONES -->
+    <section id="instrucciones" class="mt-10 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+
+      <div class="text-center mb-8">
+
+        <h2 class="text-2xl font-extrabold text-slate-900">
+          ¿Cómo utilizar esta herramienta?
+        </h2>
+
+        <p class="text-sm text-slate-500 mt-2">
+          Prepara tu fotografía en cuatro sencillos pasos.
+        </p>
+
+      </div>
+
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+        <div>
+
+          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl mb-4">
+            📤
+          </div>
+
+          <h3 class="font-bold text-slate-900">
+            1. Sube tu fotografía
+          </h3>
+
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Selecciona una imagen JPG o PNG desde tu ordenador,
+            teléfono móvil o tableta.
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center text-2xl mb-4">
+            📐
+          </div>
+
+          <h3 class="font-bold text-slate-900">
+            2. Selecciona el tamaño
+          </h3>
+
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Elige las dimensiones correspondientes a tu pasaporte,
+            documento de identidad o carné.
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-2xl mb-4">
+            ⚙️
+          </div>
+
+          <h3 class="font-bold text-slate-900">
+            3. Comprime la fotografía
+          </h3>
+
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Selecciona el tamaño máximo permitido y el formato
+            de imagen que necesitas.
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-2xl mb-4">
+            ⬇️
+          </div>
+
+          <h3 class="font-bold text-slate-900">
+            4. Descarga tu fotografía
+          </h3>
+
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Pulsa el botón de descarga y guarda la imagen
+            optimizada en tu dispositivo.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECOMENDACIONES -->
+    <section class="mt-8 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 md:p-8 text-white">
+
+      <h2 class="text-xl font-bold mb-4">
+        Consejos para obtener una buena fotografía
+      </h2>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-sm text-indigo-50">
+
+        <p>✓ Utiliza una fotografía reciente y nítida.</p>
+
+        <p>✓ Mantén el rostro completamente visible.</p>
+
+        <p>✓ Procura utilizar un fondo blanco o claro y uniforme.</p>
+
+        <p>✓ Evita las sombras sobre el rostro y el fondo.</p>
+
+        <p>✓ Mantén una expresión facial natural.</p>
+
+        <p>✓ Comprueba las dimensiones exigidas por la institución.</p>
+
+      </div>
+
+    </section>
+
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="mt-12 mb-10">
+
+      <div class="text-center mb-7">
+
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+          Preguntas frecuentes
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-2">
+          Resolvemos tus dudas sobre la edición y compresión de fotografías.
+        </p>
+
+      </div>
+
+
+      <div class="space-y-3">
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Qué tamaño debe tener una fotografía para pasaporte?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            Las dimensiones dependen del país y de la institución que
+            solicita la fotografía. Algunos formatos habituales son
+            35 × 45 mm para determinados documentos y 51 × 51 mm
+            (2 × 2 pulgadas) para el pasaporte de Estados Unidos.
+            Comprueba siempre los requisitos oficiales antes de presentar
+            tu fotografía.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Cuál es el fondo adecuado para una fotografía de pasaporte?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            Generalmente se solicita un fondo blanco o de color claro,
+            uniforme y sin elementos que distraigan. El fondo debe estar
+            bien iluminado y no presentar sombras pronunciadas.
+            Los requisitos exactos pueden variar según el país.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Cómo puedo reducir una fotografía a menos de 50 KB?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            Sube tu fotografía, selecciona las dimensiones deseadas
+            y elige la opción «Menos de 50 KB». Después, pulsa
+            «Comprimir y descargar». La herramienta ajustará la calidad
+            y, cuando sea necesario, las dimensiones en píxeles para
+            intentar alcanzar el tamaño solicitado.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Puedo utilizar fotografías en formato PNG y JPG?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            Sí. Puedes cargar imágenes en formato PNG, JPG o JPEG.
+            También puedes seleccionar el formato de salida que prefieras.
+            El formato JPG suele ser más adecuado cuando necesitas
+            reducir considerablemente el tamaño del archivo.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Se envían mis fotografías a algún servidor?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            No. La carga, el recorte y la compresión se realizan
+            directamente en tu navegador mediante la tecnología HTML5 Canvas.
+            La fotografía no se envía a nuestro servidor.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿La herramienta garantiza que mi fotografía sea aceptada?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            No se puede garantizar la aceptación. La herramienta permite
+            ajustar las dimensiones y el tamaño del archivo, pero cada
+            institución puede exigir condiciones específicas de iluminación,
+            fondo, encuadre, expresión facial y calidad de imagen.
+            Consulta las instrucciones oficiales antes de realizar tu solicitud.
+          </p>
+
+        </details>
+
+
+        <details class="bg-white border border-slate-200 rounded-xl p-5">
+
+          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
+
+            ¿Puedo utilizar esta herramienta desde mi teléfono móvil?
+
+            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
+
+          </summary>
+
+          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+            Sí. La herramienta está diseñada para funcionar en teléfonos
+            móviles, tabletas y ordenadores. Solo necesitas un navegador
+            moderno y una conexión a Internet para cargar la página.
+          </p>
+
+        </details>
+
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  
+    <!-- PIE DE PÁGINA PREMIUM -->
+    <footer class="bg-slate-950 text-slate-300 pt-10 pb-7">
+
+        <div class="max-w-6xl mx-auto px-4 text-center">
+
+            <!-- LOGOTIPO Y NOMBRE HORIZONTAL -->
+            <div class="flex items-center justify-center gap-3 mb-5">
+
+            <!-- ICONO DE CÁMARA -->
+            <div class="relative w-12 h-12 rounded-2xl
+                bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600
+                flex items-center justify-center
+                shadow-[0_0_25px_rgba(99,102,241,0.45)]
+                ring-1 ring-white/10">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                width="27" height="27"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M7 5l1.5-2h7L17 5"/>
+                <path d="M19 8h.01"/>
+
+                </svg>
+
+                <!-- EFECTO LUMINOSO -->
+                <div class="absolute -top-1 -right-1 w-3 h-3
+                rounded-full bg-emerald-400
+                border-2 border-slate-950 shadow-sm">
+                </div>
+
+            </div>
+
+            <!-- NOMBRE DE MARCA -->
+            <div class="flex flex-col text-left">
+
+                <span class="text-2xl sm:text-3xl font-extrabold
+                tracking-tight text-white leading-none">
+
+                Foto<span class="text-transparent bg-clip-text
+                    bg-gradient-to-r from-blue-400 to-violet-400">Perfecta</span>
+
+                </span>
+
+                <span class="text-[10px] font-semibold uppercase
+                tracking-[2px] text-slate-400 mt-2">
+
+                Editor y compresor de fotografías
+
+                </span>
+
+            </div>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN -->
+            <p class="text-sm text-slate-400 max-w-lg mx-auto
+            leading-relaxed mb-7">
+
+            Una herramienta gratuita y sencilla para preparar,
+            recortar y comprimir fotografías para documentos oficiales.
+
+            </p>
+
+
+            <!-- SEPARADOR -->
+            <div class="max-w-2xl mx-auto border-t border-slate-800"></div>
+
+
+            <!-- INFORMACIÓN INFERIOR -->
+            <div class="pt-6">
+
+            <p class="text-xs text-slate-500">
+                © <span id="year"></span>
+                <span class="text-slate-300 font-semibold">FotoPerfecta.</span>
+                Todos los derechos reservados.
+            </p>
+
+            <div class="flex items-center justify-center gap-2 mt-3">
+
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+
+                <p class="text-xs text-slate-500">
+                Tus fotografías se procesan directamente en tu dispositivo.
+                </p>
+
+            </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+  <!-- FUNCIONALIDAD JAVASCRIPT -->
+  <script>
+
+    // ELEMENTOS PRINCIPALES
+
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+
+    const previewCanvas = document.getElementById("previewCanvas");
+    const previewPlaceholder = document.getElementById("previewPlaceholder");
+
+    const previewCtx = previewCanvas.getContext("2d");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const positionSlider = document.getElementById("positionSlider");
+
+    let originalImage = null;
+    let originalFile = null;
+
+    let currentRatio = 35 / 45;
+    let currentPreset = "Pasaporte estándar";
+
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    // SELECCIÓN DE FOTOGRAFÍA
+
+    dropZone.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+
+    fileInput.addEventListener("change", (event) => {
+
+      const file = event.target.files[0];
+
+      if (file) {
+        loadImage(file);
+      }
+
+    });
+
+
+    // ARRASTRAR Y SOLTAR
+
+    dropZone.addEventListener("dragover", (event) => {
+
+      event.preventDefault();
+
+      dropZone.classList.add("dragover");
+
+    });
+
+
+    dropZone.addEventListener("dragleave", () => {
+
+      dropZone.classList.remove("dragover");
+
+    });
+
+
+    dropZone.addEventListener("drop", (event) => {
+
+      event.preventDefault();
+
+      dropZone.classList.remove("dragover");
+
+      const file = event.dataTransfer.files[0];
+
+      if (file) {
+        loadImage(file);
+      }
+
+    });
+
+
+    // CARGAR IMAGEN
+
+    function loadImage(file) {
+
+      const validTypes = ["image/jpeg", "image/png"];
+
+      if (!validTypes.includes(file.type)) {
+
+        alert("Formato no válido. Selecciona una fotografía JPG, JPEG o PNG.");
+
+        return;
+
+      }
+
+
+      if (file.size > 20 * 1024 * 1024) {
+
+        alert("La fotografía supera el límite permitido de 20 MB.");
+
+        return;
+
+      }
+
+
+      const reader = new FileReader();
+
+
+      reader.onload = (event) => {
+
+        const img = new Image();
+
+        img.onload = () => {
+
+          originalImage = img;
+          originalFile = file;
+
+          document.getElementById("fileName").textContent =
+            file.name;
+
+          document.getElementById("fileSize").textContent =
+            "Tamaño original: " + formatSize(file.size) +
+            " · Dimensiones: " + img.width + " × " + img.height + " píxeles";
+
+
+          document.getElementById("fileInfo").classList.remove("hidden");
+
+          previewPlaceholder.classList.add("hidden");
+
+          previewCanvas.classList.remove("hidden");
+
+          downloadBtn.disabled = false;
+
+          document.getElementById("resultInfo").classList.add("hidden");
+
+          document.getElementById("status").textContent = "";
+
+          renderPreview();
+
+        };
+
+
+        img.onerror = () => {
+
+          alert("No se pudo abrir la fotografía. Comprueba que el archivo no esté dañado.");
+
+        };
+
+
+        img.src = event.target.result;
+
+      };
+
+
+      reader.onerror = () => {
+
+        alert("Se produjo un error al leer la fotografía. Inténtalo de nuevo.");
+
+      };
+
+
+      reader.readAsDataURL(file);
+
+    }
+
+
+    // ELIMINAR FOTOGRAFÍA
+
+    document.getElementById("removeImageBtn").addEventListener("click", () => {
+
+      originalImage = null;
+      originalFile = null;
+
+      fileInput.value = "";
+
+      document.getElementById("fileInfo").classList.add("hidden");
+
+      document.getElementById("resultInfo").classList.add("hidden");
+
+      previewCanvas.classList.add("hidden");
+
+      previewPlaceholder.classList.remove("hidden");
+
+      downloadBtn.disabled = true;
+
+      document.getElementById("status").textContent = "";
+
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+    });
+
+
+    // SELECCIÓN DE DIMENSIONES
+
+    document.querySelectorAll(".preset").forEach((button) => {
+
+      button.addEventListener("click", () => {
+
+        document.querySelectorAll(".preset").forEach((btn) => {
+
+          btn.classList.remove("active");
+
+        });
+
+
+        button.classList.add("active");
+
+        currentRatio = Number(button.dataset.ratio);
+
+        currentPreset = button.dataset.name;
+
+
+        if (originalImage) {
+
+          renderPreview();
+
+        }
+
+      });
+
+    });
+
+
+    // AJUSTAR POSICIÓN
+
+    positionSlider.addEventListener("input", () => {
+
+      if (originalImage) {
+
+        renderPreview();
+
+      }
+
+    });
+
+
+    // CALCULAR RECORTE
+
+    function getCrop() {
+
+      const imgW = originalImage.width;
+      const imgH = originalImage.height;
+
+      let cropW;
+      let cropH;
+
+
+      if (imgW / imgH > currentRatio) {
+
+        cropH = imgH;
+
+        cropW = cropH * currentRatio;
+
+      } else {
+
+        cropW = imgW;
+
+        cropH = cropW / currentRatio;
+
+      }
+
+
+      const maxY = imgH - cropH;
+
+      const offsetY = maxY * (Number(positionSlider.value) / 100);
+
+      const cropX = (imgW - cropW) / 2;
+
+
+      return {
+
+        x: cropX,
+
+        y: offsetY,
+
+        width: cropW,
+
+        height: cropH
+
+      };
+
+    }
+
+
+    // VISTA PREVIA EN TIEMPO REAL
+
+    function renderPreview() {
+
+      if (!originalImage) return;
+
+      const crop = getCrop();
+
+      const previewWidth = 400;
+
+      const previewHeight = Math.round(previewWidth / currentRatio);
+
+
+      previewCanvas.width = previewWidth;
+
+      previewCanvas.height = previewHeight;
+
+
+      previewCtx.clearRect(
+        0,
+        0,
+        previewWidth,
+        previewHeight
+      );
+
+
+      previewCtx.drawImage(
+
+        originalImage,
+
+        crop.x,
+        crop.y,
+        crop.width,
+        crop.height,
+
+        0,
+        0,
+        previewWidth,
+        previewHeight
+
+      );
+
+    }
+
+
+    // CONVERTIR CANVAS EN ARCHIVO
+
+    function canvasToBlob(canvas, type, quality) {
+
+      return new Promise((resolve, reject) => {
+
+        canvas.toBlob((blob) => {
+
+          if (blob) {
+
+            resolve(blob);
+
+          } else {
+
+            reject(new Error("No se pudo generar el archivo de imagen."));
+
+          }
+
+        }, type, quality);
+
+      });
+
+    }
+
+
+    // CONVERTIR TAMAÑO DEL ARCHIVO
+
+    function formatSize(bytes) {
+
+      if (bytes < 1024) {
+
+        return bytes + " bytes";
+
+      }
+
+      return (bytes / 1024).toFixed(2) + " KB";
+
+    }
+
+
+    // COMPRIMIR Y DESCARGAR
+
+    downloadBtn.addEventListener("click", async () => {
+
+      if (!originalImage) {
+
+        alert("Primero debes seleccionar una fotografía.");
+
+        return;
+
+      }
+
+
+      downloadBtn.disabled = true;
+
+      const buttonText = document.getElementById("buttonText");
+
+      const status = document.getElementById("status");
+
+
+      buttonText.textContent = "Procesando fotografía...";
+
+      status.textContent = "Estamos optimizando tu fotografía. Espera un momento...";
+
+      document.getElementById("resultInfo").classList.add("hidden");
+
+
+      try {
+
+        const targetKB = Number(
+          document.getElementById("targetSize").value
+        );
+
+        const format = document.getElementById("outputFormat").value;
+
+        const crop = getCrop();
+
+        const maxBytes = targetKB * 1024;
+
+
+        // DIMENSIONES INICIALES
+
+        let outputWidth = 700;
+
+        let outputHeight = Math.round(outputWidth / currentRatio);
+
+        const MAX_DIMENSION = 2000;
+
+
+        if (outputHeight > MAX_DIMENSION) {
+
+          outputHeight = MAX_DIMENSION;
+
+          outputWidth = Math.round(outputHeight * currentRatio);
+
+        }
+
+
+        const canvas = document.createElement("canvas");
+
+        const ctx = canvas.getContext("2d");
+
+
+        let finalBlob = null;
+
+        let success = false;
+
+
+        // INTENTOS DE COMPRESIÓN
+
+        for (let resize = 0; resize < 8; resize++) {
+
+          canvas.width = outputWidth;
+
+          canvas.height = outputHeight;
+
+
+          // FONDO BLANCO PARA JPG
+
+          if (format === "image/jpeg") {
+
+            ctx.fillStyle = "#ffffff";
+
+            ctx.fillRect(
+              0,
+              0,
+              outputWidth,
+              outputHeight
+            );
+
+          } else {
+
+            ctx.clearRect(
+              0,
+              0,
+              outputWidth,
+              outputHeight
+            );
+
+          }
+
+
+          // RECORTAR Y DIBUJAR IMAGEN
+
+          ctx.drawImage(
+
+            originalImage,
+
+            crop.x,
+            crop.y,
+            crop.width,
+            crop.height,
+
+            0,
+            0,
+            outputWidth,
+            outputHeight
+
+          );
+
+
+          // NIVELES DE CALIDAD
+
+          const qualities = format === "image/jpeg"
+
+            ? [0.92, 0.85, 0.78, 0.70, 0.60, 0.50, 0.40, 0.30, 0.20]
+
+            : [1];
+
+
+          for (const quality of qualities) {
+
+            const blob = await canvasToBlob(
+              canvas,
+              format,
+              quality
+            );
+
+
+            if (!finalBlob || blob.size < finalBlob.size) {
+
+              finalBlob = blob;
+
+            }
+
+
+            if (blob.size <= maxBytes) {
+
+              finalBlob = blob;
+
+              success = true;
+
+              break;
+
+            }
+
+          }
+
+
+          if (success) {
+
+            break;
+
+          }
+
+
+          // REDUCIR DIMENSIONES SI ES NECESARIO
+
+          outputWidth = Math.max(
+            100,
+            Math.round(outputWidth * 0.8)
+          );
+
+          outputHeight = Math.max(
+            100,
+            Math.round(outputHeight * 0.8)
+          );
+
+        }
+
+
+        if (!finalBlob) {
+
+          throw new Error("No se pudo generar la fotografía. Inténtalo nuevamente.");
+
+        }
+
+
+        // DESCARGAR ARCHIVO
+
+        const extension = format === "image/png" ? "png" : "jpg";
+
+        const url = URL.createObjectURL(finalBlob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+          "fotografia-pasaporte-" + Date.now() + "." + extension;
+
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+
+        setTimeout(() => {
+
+          URL.revokeObjectURL(url);
+
+        }, 2000);
+
+
+        // MOSTRAR RESULTADO
+
+        const actualKB = (finalBlob.size / 1024).toFixed(2);
+
+
+        document.getElementById("resultDetails").textContent =
+
+          "Tamaño final: " + actualKB + " KB. " +
+
+          "Formato: " + extension.toUpperCase() + ". " +
+
+          "Dimensiones: " + outputWidth + " × " +
+          outputHeight + " píxeles. " +
+
+          "Tamaño seleccionado: " + currentPreset + ".";
+
+
+        document.getElementById("resultInfo").classList.remove("hidden");
+
+
+        if (success) {
+
+          status.textContent =
+            "¡Tu fotografía está lista! La descarga se ha iniciado correctamente.";
+
+        } else {
+
+          status.textContent =
+            "La fotografía se ha descargado, pero no fue posible alcanzar el límite seleccionado. Prueba con otro formato o un tamaño máximo mayor.";
+
+        }
+
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+          "Se produjo un error al procesar la fotografía: " + error.message;
+
+
+      } finally {
+
+        downloadBtn.disabled = false;
+
+        buttonText.textContent = "↓ Comprimir y descargar";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
