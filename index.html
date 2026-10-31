@@ -14,69 +14,126 @@
 
   <link rel="canonical" href="https://fotoperfecta.online/">
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebSite",
+      "@id": "https://fotoperfecta.online/#website",
+      "url": "https://fotoperfecta.online/",
+      "name": "FotoPerfecta",
+      "description": "Herramienta gratuita en línea para comprimir imágenes y preparar fotografías para pasaporte y documentos directamente desde el navegador.",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://fotoperfecta.online/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fotoperfecta.online/#organization",
+      "name": "FotoPerfecta",
+      "url": "https://fotoperfecta.online/",
+      "email": "rohitrajwanshi070@gmail.com",
+      "description": "Proyecto independiente que ofrece una herramienta gratuita para comprimir imágenes y preparar fotografías para documentos."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://fotoperfecta.online/#webapp",
+      "name": "FotoPerfecta",
+      "url": "https://fotoperfecta.online/",
+      "description": "Compresor de imágenes y editor de fotos para pasaporte que funciona directamente en el navegador.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requiere JavaScript y HTML5 Canvas",
+      "inLanguage": "es",
+      "offers": {
+        "@type": "Offer",
+        "price": "0"
+      },
+      "featureList": [
+        "Comprimir imágenes a 50 KB, 100 KB o 200 KB",
+        "Recortar fotografías a tamaños de pasaporte estándar",
+        "Ajustar la posición vertical del encuadre",
+        "Descargar en formato JPG o PNG",
+        "Procesamiento local en el navegador, sin registro"
+      ],
+      "publisher": { "@id": "https://fotoperfecta.online/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fotoperfecta.online/#breadcrumb",
+      "itemListElement": [
         {
-          "@type": "WebSite",
-          "@id": "https://fotoperfecta.online/#website",
-          "url": "https://fotoperfecta.online/",
-          "name": "FotoPerfecta",
-          "description": "Herramienta gratuita en línea para comprimir imágenes y preparar fotografías para pasaporte y documentos directamente desde el navegador.",
-          "inLanguage": "es",
-          "publisher": { "@id": "https://fotoperfecta.online/#organization" }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://fotoperfecta.online/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fotoperfecta.online/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué tamaño debe tener una fotografía para pasaporte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las dimensiones dependen del país y de la institución que solicita la fotografía. Algunos formatos habituales son 35 × 45 mm y 51 × 51 mm (2 × 2 pulgadas) para el pasaporte de Estados Unidos. Comprueba siempre los requisitos oficiales antes de presentar tu fotografía."
+          }
         },
         {
-          "@type": "Organization",
-          "@id": "https://fotoperfecta.online/#organization",
-          "name": "FotoPerfecta",
-          "url": "https://fotoperfecta.online/",
-          "email": "rohitrajwanshi070@gmail.com",
-          "description": "Proyecto independiente que ofrece una herramienta gratuita para comprimir imágenes y preparar fotografías para documentos."
+          "@type": "Question",
+          "name": "¿Cuál es el fondo adecuado para una fotografía de pasaporte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generalmente se solicita un fondo blanco o de color claro, uniforme y sin elementos que distraigan. Los requisitos exactos pueden variar según el país."
+          }
         },
         {
-          "@type": "WebApplication",
-          "@id": "https://fotoperfecta.online/#webapp",
-          "name": "FotoPerfecta",
-          "url": "https://fotoperfecta.online/",
-          "description": "Compresor de imágenes y editor de fotos para pasaporte que funciona directamente en el navegador.",
-          "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "Any modern web browser",
-          "browserRequirements": "Requiere JavaScript y HTML5 Canvas",
-          "inLanguage": "es",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-          "featureList": [
-            "Comprimir imágenes a 50 KB, 100 KB o 200 KB",
-            "Recortar fotografías a tamaños de pasaporte estándar",
-            "Ajustar la posición vertical del encuadre",
-            "Descargar en formato JPG o PNG",
-            "Procesamiento local en el navegador, sin registro"
-          ],
-          "publisher": { "@id": "https://fotoperfecta.online/#organization" }
+          "@type": "Question",
+          "name": "¿Cómo puedo reducir una fotografía a menos de 50 KB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sube tu fotografía, selecciona las dimensiones deseadas y elige la opción «Menos de 50 KB». Después, pulsa «Comprimir y descargar». La herramienta ajustará la calidad y, cuando sea necesario, las dimensiones en píxeles para intentar alcanzar el tamaño solicitado."
+          }
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": "https://fotoperfecta.online/#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://fotoperfecta.online/" }
-          ]
+          "@type": "Question",
+          "name": "¿Puedo utilizar fotografías en formato PNG y JPG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes cargar imágenes en formato PNG, JPG o JPEG y seleccionar el formato de salida que prefieras."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://fotoperfecta.online/#faq",
-          "mainEntity": [
-            { "@type": "Question", "name": "¿Qué tamaño debe tener una fotografía para pasaporte?", "acceptedAnswer": { "@type": "Answer", "text": "Las dimensiones dependen del país y de la institución que solicita la fotografía. Algunos formatos habituales son 35 × 45 mm y 51 × 51 mm (2 × 2 pulgadas) para el pasaporte de Estados Unidos. Comprueba siempre los requisitos oficiales antes de presentar tu fotografía." } },
-            { "@type": "Question", "name": "¿Cuál es el fondo adecuado para una fotografía de pasaporte?", "acceptedAnswer": { "@type": "Answer", "text": "Generalmente se solicita un fondo blanco o de color claro, uniforme y sin elementos que distraigan. Los requisitos exactos pueden variar según el país." } },
-            { "@type": "Question", "name": "¿Cómo puedo reducir una fotografía a menos de 50 KB?", "acceptedAnswer": { "@type": "Answer", "text": "Sube tu fotografía, selecciona las dimensiones deseadas y elige la opción «Menos de 50 KB». Después, pulsa «Comprimir y descargar». La herramienta ajustará la calidad y, cuando sea necesario, las dimensiones en píxeles para intentar alcanzar el tamaño solicitado." } },
-            { "@type": "Question", "name": "¿Puedo utilizar fotografías en formato PNG y JPG?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes cargar imágenes en formato PNG, JPG o JPEG y seleccionar el formato de salida que prefieras." } },
-            { "@type": "Question", "name": "¿Se envían mis fotografías a algún servidor?", "acceptedAnswer": { "@type": "Answer", "text": "Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. La página carga Tailwind CSS desde un servicio externo y el proveedor de alojamiento puede recopilar datos técnicos de acceso." } },
-            { "@type": "Question", "name": "¿La herramienta garantiza que mi fotografía sea aceptada?", "acceptedAnswer": { "@type": "Answer", "text": "No se puede garantizar la aceptación. Cada institución puede exigir condiciones específicas de iluminación, fondo, encuadre y calidad de imagen. Consulta las instrucciones oficiales antes de realizar tu solicitud." } },
-            { "@type": "Question", "name": "¿Puedo utilizar esta herramienta desde mi teléfono móvil?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La herramienta está diseñada para funcionar en teléfonos móviles, tabletas y ordenadores con un navegador moderno." } }
-          ]
+          "@type": "Question",
+          "name": "¿Se envían mis fotografías a algún servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. La página carga Tailwind CSS desde un servicio externo y el proveedor de alojamiento puede recopilar datos técnicos de acceso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La herramienta garantiza que mi fotografía sea aceptada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No se puede garantizar la aceptación. Cada institución puede exigir condiciones específicas de iluminación, fondo, encuadre y calidad de imagen. Consulta las instrucciones oficiales antes de realizar tu solicitud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo utilizar esta herramienta desde mi teléfono móvil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La herramienta está diseñada para funcionar en teléfonos móviles, tabletas y ordenadores con un navegador moderno."
+          }
         }
       ]
     }
-  </script>
+  ]
+}
+</script>
 
   <!-- Open Graph SEO -->
   <meta property="og:type" content="website">
