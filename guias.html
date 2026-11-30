@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8fafc">
 <title>Guías prácticas de fotografía para documentos | FotoPerfecta</title>
-<meta name="description" content="Aprende a preparar fotos para documentos, entender proporciones y píxeles, comprimir JPG, elegir PNG y tomar retratos claros con consejos paso a paso.">
+<meta name="description" content="Guía práctica para preparar fotos de documentos, calcular píxeles desde milímetros y PPI, comprimir imágenes y elegir formatos compatibles.">
 <link rel="canonical" href="https://fotoperfecta.online/guias.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guías prácticas de fotografía | FotoPerfecta">
@@ -17,6 +17,7 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://fotoperfecta.online/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://fotoperfecta.online/guias.html"}]}]}
 </script>
 <style>
+.pixel-calculator{background:#fffdf7;border:1px solid #f1dfbd;border-radius:14px;padding:22px;margin:24px 0}.calc-presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.calc-presets button{border:1px solid #d8e1e8;background:#fff;border-radius:8px;padding:8px 11px;color:#334155;font-weight:700;cursor:pointer}.pixel-calc-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}.pixel-calc-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#334155}.pixel-calc-form input{width:100%;min-height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font:inherit}.pixel-calc-form .cta{grid-column:1/-1;justify-self:start;border:0;cursor:pointer}.pixel-calc-result{margin-top:16px;padding:13px 15px;background:#eff6ff;border-radius:9px;color:#1e3a8a}.pixel-calc-form input:focus-visible,.calc-presets button:focus-visible,.pixel-calc-form button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}@media(max-width:600px){.pixel-calc-form{grid-template-columns:1fr}.pixel-calc-form .cta{grid-column:auto}}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.75}header{background:#fff;padding:17px 5%;border-bottom:1px solid #e2e8f0}nav{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:22px;font-weight:bold;color:#1d4ed8;text-decoration:none}.nav-link{color:#1d4ed8;text-decoration:none;font-weight:bold}.hero{background:#eff6ff;padding:48px 20px;text-align:center}.hero h1{font-size:clamp(28px,4vw,38px);color:#0f172a;margin:0 0 12px}.hero p{max-width:760px;margin:auto;color:#475569}main{max-width:950px;margin:34px auto;padding:0 18px}.toc,.guide{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:25px;margin-bottom:22px}.toc h2,.guide h2{font-size:24px;color:#0f172a;margin:0 0 14px}.guide h3{font-size:18px;color:#1e40af;margin:25px 0 8px}.guide p,.guide li,.toc li{color:#475569}.guide ul,.guide ol{padding-left:24px}.guide li{margin:7px 0}.note{background:#eff6ff;border-left:4px solid #2563eb;padding:15px 17px;border-radius:8px;margin:18px 0}.warning{background:#fff7ed;border-left:4px solid #ea580c;padding:15px 17px;border-radius:8px;margin:18px 0}.cta{display:inline-block;background:#2563eb;color:#fff!important;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:bold;margin-top:10px}.guide table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}.guide th,.guide td{border:1px solid #e2e8f0;padding:10px;text-align:left}.guide th{background:#f1f5f9;color:#0f172a}.small{font-size:14px;color:#64748b}footer{text-align:center;padding:24px;background:#fff;border-top:1px solid #e2e8f0;color:#64748b}footer a{color:#2563eb}@media(max-width:600px){.guide,.toc{padding:19px}.guide table{font-size:12px}.guide th,.guide td{padding:7px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5790048154202416" crossorigin="anonymous"></script>
@@ -29,6 +30,7 @@
 <section class="toc"><h2>Contenido de esta guía</h2><ol>
 <li><a href="#passport">Preparar una fotografía para pasaporte o documento</a></li>
 <li><a href="#pixels">Diferencia entre milímetros, píxeles y DPI</a></li>
+<li><a href="#pixel-calculator">Calculadora de píxeles por milímetros y PPI</a></li>
 <li><a href="#compress">Reducir una fotografía a 50 KB, 100 KB o 200 KB</a></li>
 <li><a href="#online-form">Revisar una fotografía antes de subirla a un formulario</a></li>
 <li><a href="#jpg-png">Elegir entre JPG y PNG</a></li>
@@ -59,6 +61,23 @@
 <div class="note"><strong>Fórmula:</strong> píxeles = (milímetros ÷ 25,4) × PPI. El resultado se redondea al píxel entero más cercano.</div>
 <p>Por ejemplo, a 300 píxeles por pulgada, una imagen de 35 × 45 mm equivale aproximadamente a 413 × 531 píxeles. Una imagen cuadrada de 51 × 51 mm equivale aproximadamente a 602 × 602 píxeles. Son cálculos ilustrativos, no una indicación universal de los requisitos de una autoridad.</p>
 <table><thead><tr><th>Medida física de ejemplo</th><th>A 300 PPI, aprox.</th><th>Proporción</th></tr></thead><tbody><tr><td>35 × 45 mm</td><td>413 × 531 px</td><td>7:9</td></tr><tr><td>51 × 51 mm</td><td>602 × 602 px</td><td>1:1</td></tr><tr><td>30 × 40 mm</td><td>354 × 472 px</td><td>3:4</td></tr></tbody></table>
+<section class="pixel-calculator" id="pixel-calculator" aria-labelledby="pixel-calculator-title">
+<h3 id="pixel-calculator-title">Calculadora de píxeles por tamaño físico</h3>
+<p>Introduce el ancho y el alto en milímetros y la resolución en píxeles por pulgada (PPI). La calculadora estima cuántos píxeles corresponden a esas medidas.</p>
+<div class="calc-presets" aria-label="Medidas de ejemplo">
+<button type="button" data-width="35" data-height="45">35 × 45 mm</button>
+<button type="button" data-width="51" data-height="51">51 × 51 mm</button>
+<button type="button" data-width="30" data-height="40">30 × 40 mm</button>
+</div>
+<form id="pixelCalcForm" class="pixel-calc-form">
+<label for="pixelWidthMm">Ancho (mm)<input id="pixelWidthMm" name="width" type="number" min="0.1" max="1000" step="0.1" value="35" required></label>
+<label for="pixelHeightMm">Alto (mm)<input id="pixelHeightMm" name="height" type="number" min="0.1" max="1000" step="0.1" value="45" required></label>
+<label for="pixelPpi">Resolución (PPI)<input id="pixelPpi" name="ppi" type="number" min="1" max="2400" step="1" value="300" required></label>
+<button class="cta" type="submit">Calcular dimensiones</button>
+</form>
+<div id="pixelCalcResult" class="pixel-calc-result" role="status" aria-live="polite"><strong>Resultado de ejemplo:</strong> 413 × 531 píxeles a 300 PPI.</div>
+<p class="small">Fórmula: píxeles = (milímetros ÷ 25,4) × PPI. El resultado se redondea al píxel entero más cercano. Esta calculadora solo convierte medidas: no cambia el tamaño de tu fotografía ni escribe metadatos PPI/DPI en el archivo.</p>
+</section>
 <h3>Qué hace y qué no hace el recorte de FotoPerfecta</h3>
 <p>Los botones de tamaño de FotoPerfecta seleccionan una proporción de recorte. La herramienta genera un archivo en píxeles y permite comprimirlo, pero elegir una proporción no establece por sí solo un tamaño físico de impresión ni garantiza que el archivo incluya metadatos de resolución de impresión específicos. Si un trámite exige dimensiones exactas en píxeles o un valor PPI/DPI, comprueba esas propiedades por separado antes de enviar el archivo.</p>
 <div class="note"><strong>Consejo práctico:</strong> cuando el formulario indique píxeles, sigue esos valores directamente. Cuando indique milímetros y resolución, utiliza la fórmula anterior como conversión y verifica las instrucciones oficiales.</div>
@@ -68,7 +87,7 @@
 <h2>3. Cómo reducir una fotografía a 50 KB, 100 KB o 200 KB</h2>
 <p>El peso de una imagen depende de sus dimensiones en píxeles, el formato, el contenido visual y el nivel de compresión. Una fotografía con muchos detalles, ruido o textura puede ocupar más espacio que una imagen sencilla con las mismas dimensiones.</p>
 <h3>Pasos para comprimirla</h3>
-<ol><li>Confirma el límite exacto indicado por el formulario. “Menos de 100 KB” puede significar que el archivo debe quedar por debajo de 100 kilobytes, no simplemente cerca de ese valor.</li><li>Abre FotoPerfecta y selecciona la imagen JPG o PNG original.</li><li>Elige la proporción de recorte adecuada, si el trámite la especifica.</li><li>Selecciona el límite de 50 KB, 100 KB o 200 KB disponible en la herramienta.</li><li>Elige JPG cuando esté permitido y el objetivo principal sea reducir el peso de una fotografía.</li><li>Descarga el resultado y comprueba el tamaño real del archivo antes de subirlo.</li></ol>
+<ol><li>Confirma el límite exacto indicado por el formulario. “Menos de 100 KB” puede significar que el archivo debe quedar por debajo de 100 kilobytes, no simplemente cerca de ese valor.</li><li>Abre FotoPerfecta y selecciona una imagen compatible con tu navegador. El selector admite varios formatos de entrada; la compatibilidad de decodificación depende del dispositivo.</li><li>Elige la proporción de recorte adecuada, si el trámite la especifica.</li><li>Selecciona el límite de 50 KB, 100 KB o 200 KB disponible en la herramienta.</li><li>Elige JPG cuando esté permitido y el objetivo principal sea reducir el peso de una fotografía.</li><li>Descarga el resultado y comprueba el tamaño real del archivo antes de subirlo.</li></ol>
 <h3>Qué ocurre cuando reduces demasiado</h3>
 <p>En JPG, una compresión fuerte puede generar bloques, halos en los bordes, pérdida de textura y un rostro menos definido. Reducir las dimensiones en píxeles también elimina detalle. No conviene perseguir el archivo más pequeño posible si el formulario permite un límite mayor.</p>
 <h3>Por qué quizá no se alcance el límite</h3>
@@ -97,6 +116,9 @@
 <ul><li>Utiliza compresión sin pérdida: conserva los datos de la imagen al guardar en PNG.</li><li>Admite transparencia y suele ser útil para gráficos, capturas y elementos con bordes definidos.</li><li>En fotografías puede generar archivos bastante mayores que JPG.</li><li>La opción PNG no garantiza un peso pequeño; el tamaño depende también de las dimensiones y del contenido.</li></ul>
 <h3>Cómo decidir</h3>
 <p>Si el formulario acepta ambos formatos y se trata de una fotografía, JPG suele ser una opción práctica para cumplir límites de peso. Si necesitas transparencia o el formulario exige PNG, utiliza PNG. Sigue siempre el formato indicado por la institución y revisa el resultado después de descargarlo.</p>
+<h3>Otros formatos que puedes intentar abrir</h3>
+<p>El editor también admite archivos WebP, GIF, BMP y AVIF, además de JPG/JPEG y PNG. El selector incluye extensiones HEIC, HEIF, TIF y TIFF, pero que el archivo se pueda seleccionar no significa que todos los navegadores sepan decodificarlo. La compatibilidad depende del navegador, del sistema operativo y del dispositivo. GIF se procesa como una imagen fija, no como una animación. Si aparece un error de lectura, convierte primero la imagen a JPG o PNG. La descarga que genera FotoPerfecta sigue estando disponible únicamente en JPG o PNG.</p>
+<p>El editor limita la carga a 20 MB y 25 megapíxeles para reducir el riesgo de consumir demasiada memoria del navegador. Una imagen que supera esos límites debe reducirse antes de abrirla.</p>
 </article>
 
 <article class="guide" id="lighting">
@@ -117,14 +139,40 @@
 <h2>7. Problemas habituales al preparar una fotografía</h2>
 <h3>El archivo supera el peso permitido</h3><p>Confirma que estás revisando el archivo descargado y no el original. Si sigue siendo demasiado grande, utiliza un formato permitido más eficiente o reduce las dimensiones solo si el formulario lo permite. No sacrifiques tanta calidad que el rostro deje de verse nítido.</p>
 <h3>La imagen se ve borrosa</h3><p>La compresión no puede recuperar detalles que no estaban en la fotografía original. Vuelve a partir de una imagen enfocada y con buena luz. Evita ampliar una imagen pequeña para intentar crear detalle que no existe.</p>
-<h3>El rostro queda demasiado arriba o abajo</h3><p>Utiliza el control de posición vertical para mover el encuadre. Revisa los límites superior e inferior y asegúrate de que la cabeza y la barbilla no queden cortadas.</p>
+<h3>El rostro queda demasiado arriba, abajo o a un lado</h3><p>Arrastra la fotografía directamente dentro de la vista previa para ajustar su posición horizontal o vertical. También puedes utilizar el control vertical y el zoom. Con el zoom al 100 % se muestra la imagen completa dentro del marco; al ampliarla, puedes moverla para elegir qué parte queda visible. Revisa que la cabeza y la barbilla no queden cortadas.</p>
 <h3>El portal rechaza una fotografía que parece correcta</h3><p>Lee el mensaje de error exacto. Puede referirse a dimensiones en píxeles, peso, tipo MIME, fondo, proporción de la cabeza, fecha de la fotografía o una regla propia del portal. Cambiar solo el peso del archivo no corrige necesariamente los demás requisitos.</p>
 <h3>La descarga no alcanza el tamaño máximo seleccionado</h3><p>La herramienta intenta alcanzar el límite, pero no puede garantizarlo para todas las imágenes. Comprueba el aviso que aparece después de procesar y revisa las propiedades del archivo. Si no se alcanza, prueba un límite más alto que siga siendo aceptado por el formulario.</p>
 </article>
 
-<section class="guide"><h2>Cómo funciona FotoPerfecta</h2><p>La herramienta utiliza las funciones del navegador para leer la imagen seleccionada, mostrar una vista previa en un lienzo (Canvas), recortar según la proporción elegida y generar un archivo JPG o PNG. La imagen seleccionada se procesa en el navegador para estas operaciones; no se necesita crear una cuenta ni enviar la fotografía a un servidor de edición.</p><p>La herramienta tiene límites de tamaño de archivo y de dimensiones para evitar procesar imágenes excesivamente grandes. El resultado puede variar según el navegador, la imagen original y el formato elegido.</p><a class="cta" href="/#herramienta">Abrir el editor gratuito</a></section>
+<section class="guide"><h2>Cómo funciona FotoPerfecta</h2><p>La herramienta utiliza el navegador para leer un archivo de imagen compatible, mostrar una vista previa en un lienzo (Canvas), ajustar su proporción, permitir el zoom y el movimiento mediante arrastre y generar una descarga JPG o PNG. El procesamiento de edición se realiza localmente en el navegador; no se necesita crear una cuenta ni enviar la fotografía a un servidor de edición.</p><p>La carga está limitada a 20 MB y 25 megapíxeles. La compatibilidad con HEIC/HEIF y TIFF depende del navegador y del dispositivo. El resultado puede variar según el navegador, la imagen original y el formato elegido.</p><a class="cta" href="/#herramienta">Abrir el editor gratuito</a></section>
 <section class="guide"><h2>Fuentes y responsabilidad</h2><p>Las instrucciones para fotografías oficiales deben consultarse directamente con la autoridad que recibe la solicitud. Las reglas pueden actualizarse y diferir entre pasaportes, visados, permisos, carnés y formularios. FotoPerfecta no está afiliada a organismos gubernamentales y no garantiza la aceptación de ningún archivo.</p><p>Si detectas un error en esta guía o tienes una sugerencia concreta, puedes <a href="/contact-us.html">contactarnos</a>. Revisamos el contenido para mantenerlo claro y útil.</p></section>
 </main>
 <footer><p>© 2026 FotoPerfecta. Todos los derechos reservados.</p><p><a href="/">Inicio</a> · <a href="/about-us.html">Sobre nosotros</a> · <a href="/privacy-policy.html">Privacidad</a> · <a href="/cookie-policy.html">Cookies</a> · <a href="/terms-and-conditions.html">Términos</a> · <a href="/contact-us.html">Contacto</a></p></footer>
+<script>
+(function(){
+  const form=document.getElementById("pixelCalcForm");
+  const widthInput=document.getElementById("pixelWidthMm");
+  const heightInput=document.getElementById("pixelHeightMm");
+  const ppiInput=document.getElementById("pixelPpi");
+  const result=document.getElementById("pixelCalcResult");
+  if(!form||!widthInput||!heightInput||!ppiInput||!result)return;
+  function gcd(a,b){while(b){const t=b;b=a%b;a=t;}return a;}
+  function calculate(){
+    const width=Number(widthInput.value),height=Number(heightInput.value),ppi=Number(ppiInput.value);
+    if(!Number.isFinite(width)||!Number.isFinite(height)||!Number.isFinite(ppi)||width<=0||height<=0||ppi<=0||width>1000||height>1000||ppi>2400){
+      result.textContent="Introduce valores válidos: medidas entre 0,1 y 1000 mm y resolución entre 1 y 2400 PPI.";
+      return;
+    }
+    const pxWidth=Math.round(width/25.4*ppi),pxHeight=Math.round(height/25.4*ppi);
+    const divisor=gcd(pxWidth,pxHeight);
+    result.textContent="Resultado estimado: "+pxWidth+" × "+pxHeight+" píxeles a "+ppi+" PPI. Proporción aproximada: "+(pxWidth/divisor)+":"+(pxHeight/divisor)+".";
+  }
+  form.addEventListener("submit",function(event){event.preventDefault();calculate();});
+  document.querySelectorAll(".calc-presets button").forEach(function(button){
+    button.addEventListener("click",function(){widthInput.value=button.dataset.width;heightInput.value=button.dataset.height;calculate();});
+  });
+  [widthInput,heightInput,ppiInput].forEach(function(input){input.addEventListener("input",calculate);});
+})();
+</script>
 </body>
 </html>

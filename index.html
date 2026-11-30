@@ -52,7 +52,8 @@
         "Comprimir imágenes a 50 KB, 100 KB o 200 KB",
         "Recortar fotografías según proporciones predefinidas",
         "Ajustar la posición vertical del encuadre",
-        "Cargar formatos de imagen compatibles con el navegador, como JPG, PNG, WebP, GIF, BMP y AVIF",
+        "Mover la fotografía arrastrándola en la vista previa y ajustar el zoom",
+        "Cargar JPG, PNG, WebP, GIF, BMP y AVIF; HEIC/HEIF y TIFF cuando el navegador pueda decodificarlos",
         "Descargar en formato JPG o PNG",
         "Procesamiento local en el navegador, sin registro"
       ],
@@ -398,18 +399,18 @@
             <div class="fp-real-export">
               <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=420"
                    alt="Ejemplo de fotografía preparada y comprimida para descargar" loading="lazy" decoding="async">
-              <div class="fp-real-export-info"><b>foto-lista.jpg</b><span>JPG · Tamaño optimizado</span></div>
+              <div class="fp-real-export-info"><b>Ejemplo de archivo</b><span>JPG o PNG · salida ilustrativa</span></div>
               <span class="fp-download-symbol">↓</span>
             </div>
           </div>
           <div class="fp-showcase-copy">
             <span class="fp-step">03 · DESCARGAR</span>
             <h3>Comprime y guarda</h3>
-            <p>Prepara archivos JPG o PNG y ajusta el peso para los límites de tu formulario.</p>
+            <p>Sube un formato compatible con tu navegador y descarga el resultado en JPG o PNG, según los requisitos de tu formulario.</p>
           </div>
         </article>
       </div>
-      <p class="fp-showcase-note">Las ilustraciones son ejemplos visuales. Comprueba siempre los requisitos oficiales de tu documento antes de enviar la fotografía.</p>
+      <p class="fp-showcase-note">Las fotografías son ejemplos ilustrativos; no muestran un resultado real generado a partir de tu archivo. Comprueba siempre los requisitos oficiales de tu documento antes de enviar la fotografía.</p>
     </section>
 
     <!-- MAIN TOOL -->
@@ -445,7 +446,7 @@
           </button>
 
           <p class="text-xs text-slate-400 mt-4">
-            Formatos: JPG, PNG, WebP, GIF, BMP, AVIF y otros formatos de imagen compatibles con tu navegador · Máximo 20 MB
+            Entrada: JPG, PNG, WebP, GIF, BMP, AVIF y, según el navegador, HEIC/HEIF o TIFF · Máximo 20 MB y 25 megapíxeles
           </p>
 
           <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" class="hidden">
@@ -719,11 +720,11 @@
 
         <details class="bg-white border border-slate-200 rounded-xl p-5">
           <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Puedo utilizar fotografías en formato PNG y JPG?
+            ¿Qué formatos de fotografía puedo subir?
             <span class="faq-icon text-indigo-600 text-xl">⌄</span>
           </summary>
           <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Sí. Puedes cargar imágenes en formato PNG, JPG o JPEG y seleccionar el formato de salida que prefieras.
+            Puedes intentar cargar JPG/JPEG, PNG, WebP, GIF, BMP y AVIF. HEIC/HEIF y TIFF dependen del navegador y del dispositivo. GIF se procesa como imagen fija. Si un archivo no se puede abrir, conviértelo a JPG o PNG. La descarga final está disponible en JPG o PNG.
           </p>
         </details>
 
