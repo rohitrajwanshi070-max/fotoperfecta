@@ -66,25 +66,13 @@ footer{text-align:center;border-top:1px solid #e2e8f0;border-bottom:0;font-size:
   <link rel="stylesheet" href="/css/premium.css">
 
 
-  <!-- Google Analytics 4 - Google AdSense Consent Mode integration -->
+  <!-- Google Analytics 4 - Google tag with AdSense Privacy & Messaging Consent Mode -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RVSC1HFDM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){window.dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-8RVSC1HFDM');
-
-    window.googlefc = window.googlefc || {};
-    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-    window.googlefc.callbackQueue.push({
-      'CONSENT_MODE_DATA_READY': function () {
-        if (window.__fpGa4Loaded) return;
-        window.__fpGa4Loaded = true;
-        var gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-8RVSC1HFDM';
-        document.head.appendChild(gaScript);
-      }
-    });
   </script>
 
 </head>
