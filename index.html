@@ -285,6 +285,29 @@
     @media(max-width:640px){.fp-showcase{padding-top:22px}.fp-showcase-grid{grid-template-columns:1fr;gap:14px}.fp-visual{height:185px}.fp-showcase-copy{padding:17px}.fp-footer{padding:38px 20px 20px}.fp-footer-top{grid-template-columns:1fr 1fr;gap:25px 18px}.fp-footer-bottom{flex-direction:column}}
   </style>
 
+
+
+  <!-- Google Analytics 4 - Google AdSense Consent Mode integration -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RVSC1HFDM');
+
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({
+      'CONSENT_MODE_DATA_READY': function () {
+        if (window.__fpGa4Loaded) return;
+        window.__fpGa4Loaded = true;
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-8RVSC1HFDM';
+        document.head.appendChild(gaScript);
+      }
+    });
+  </script>
+
 </head>
 
 <body class="premium-home bg-slate-50 text-slate-800">
