@@ -100,10 +100,12 @@
     // LOAD AND VALIDATE IMAGE
     function loadImage(file) {
 
-      const validTypes = ["image/jpeg", "image/png"];
+      const supportedImageExtension = /\\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tif|tiff)$/i.test(file && file.name ? file.name : "");
+      const isSvg = file && (file.type === "image/svg+xml" || /\\.svg$/i.test(file.name));
+      const isImageCandidate = file && !isSvg && ((file.type && file.type.startsWith("image/")) || supportedImageExtension);
 
-      if (!file || !validTypes.includes(file.type)) {
-        alert("Formato no válido. Selecciona una fotografía JPG o PNG.");
+      if (!isImageCandidate) {
+        alert("Formato no válido. Selecciona un archivo de imagen compatible, como JPG, PNG, WebP, GIF, BMP o AVIF.");
         fileInput.value = "";
         return;
       }
@@ -158,7 +160,7 @@
         document.getElementById("fileName").textContent = file.name;
 
         document.getElementById("fileSize").textContent =
-          "Tamaño original: " + formatSize(file.size) +
+          "Formato: " + ((file.type || file.name.split(".").pop().toUpperCase()).toUpperCase()) + " · Tamaño original: " + formatSize(file.size) +
           " · Dimensiones: " + width + " × " +
           height + " píxeles";
 
@@ -186,7 +188,7 @@
         img.src = "";
 
         alert(
-          "No se pudo abrir la fotografía. Comprueba que el archivo sea válido y no esté dañado."
+          "Este formato no es compatible con el navegador o el archivo está dañado. Prueba con JPG, PNG o WebP."
         );
 
         fileInput.value = "";
