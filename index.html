@@ -217,6 +217,29 @@
   <link rel="stylesheet" href="/css/premium.css">
 
   <style>
+
+    /* Real photo examples and header-matched footer identity */
+    .fp-real-photo{padding:20px}
+    .fp-real-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+    .fp-photo-label{position:absolute;left:16px;bottom:14px;padding:7px 11px;border-radius:30px;background:#17283be8;color:#fff;font-size:9px;font-weight:850;letter-spacing:.08em}
+    .fp-real-photo .fp-upload-mark{right:calc(50% - 90px);bottom:20px;margin:0;z-index:2}
+    .fp-real-crop-frame{height:166px;width:124px;padding:5px;border:3px solid #e87922;border-radius:10px;background:#fff;overflow:hidden;position:relative;box-shadow:0 14px 30px rgba(42,47,53,.16)}
+    .fp-real-crop-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%}
+    .fp-crop-guide{position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.9);box-shadow:0 0 0 999px rgba(23,40,59,.12);pointer-events:none}
+    .fp-real-export{display:flex;align-items:center;gap:14px;padding:13px;background:#fff;border:1px solid #f0dfc6;border-radius:15px;box-shadow:0 14px 30px rgba(42,47,53,.13);position:relative;max-width:270px}
+    .fp-real-export>img{width:76px;height:94px;object-fit:cover;object-position:center 25%;border-radius:7px}
+    .fp-real-export-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .fp-real-export-info b{font-size:12px;color:#17283b}
+    .fp-real-export-info span{font-size:10px;color:#7b8794}
+    .fp-footer-brand-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+    .fp-footer-brand-icon{position:relative;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#3b82f6,#4f46e5 58%,#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(79,70,229,.24);flex:none}
+    .fp-footer-brand-icon>i{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#34d399;border:2px solid #17283b}
+    .fp-footer-brand-copy{display:flex;flex-direction:column;gap:4px}
+    .fp-footer-brand-copy strong{font-size:21px;line-height:1.1;font-weight:850;letter-spacing:-.04em;color:#fff}
+    .fp-footer-brand-copy strong span{color:#ffc64a}
+    .fp-footer-brand-copy small{font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#b7c2ce;white-space:nowrap}
+    @media(max-width:640px){.fp-footer-brand-copy strong{font-size:19px}.fp-footer-brand-copy small{font-size:8px}.fp-real-export{max-width:260px}}
+
     .fp-showcase{margin:34px 0 30px;padding:36px 0 10px}
     .fp-showcase-heading{text-align:center;max-width:720px;margin:0 auto 25px}
     .fp-eyebrow,.fp-step{font-size:10px;font-weight:850;letter-spacing:.15em;color:#b95c12}
@@ -343,63 +366,46 @@
       </div>
       <div class="fp-showcase-grid">
         <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-upload">
-            <div class="fp-photo-sheet fp-photo-original">
-              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustración de una fotografía original">
-                <rect x="8" y="7" width="104" height="126" rx="9" fill="#f4d8bd"/>
-                <circle cx="60" cy="48" r="23" fill="#b96e48"/>
-                <path d="M25 119c3-27 17-42 35-42s32 15 35 42" fill="#24394b"/>
-                <path d="M39 46c1-19 12-29 25-27 13 1 20 12 19 27-8-5-15-12-18-19-5 10-14 16-26 19" fill="#392b27"/>
-              </svg>
-              <span>ORIGINAL</span>
-            </div>
-            <div class="fp-upload-mark">＋</div>
+          <div class="fp-visual fp-visual-upload fp-real-photo">
+            <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=900"
+                 alt="Ejemplo de retrato original para preparar una fotografía de documento" loading="lazy" decoding="async">
+            <span class="fp-photo-label">FOTOGRAFÍA ORIGINAL</span>
+            <span class="fp-upload-mark">＋</span>
           </div>
           <div class="fp-showcase-copy">
             <span class="fp-step">01 · SUBIR</span>
             <h3>Elige tu fotografía</h3>
-            <p>Arrastra un archivo o selecciónalo desde tu móvil u ordenador. No necesitas crear una cuenta.</p>
+            <p>Sube un retrato desde tu móvil u ordenador para empezar a prepararlo.</p>
           </div>
         </article>
         <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-adjust">
-            <div class="fp-crop-frame">
-              <svg viewBox="0 0 120 140" role="img" aria-label="Vista de una fotografía ajustada al marco">
-                <rect x="8" y="7" width="104" height="126" rx="9" fill="#f7dfc8"/>
-                <circle cx="60" cy="48" r="23" fill="#b96e48"/>
-                <path d="M25 119c3-27 17-42 35-42s32 15 35 42" fill="#24394b"/>
-                <path d="M39 46c1-19 12-29 25-27 13 1 20 12 19 27-8-5-15-12-18-19-5 10-14 16-26 19" fill="#392b27"/>
-              </svg>
-              <i class="fp-corner fp-corner-tl"></i><i class="fp-corner fp-corner-tr"></i>
-              <i class="fp-corner fp-corner-bl"></i><i class="fp-corner fp-corner-br"></i>
+          <div class="fp-visual fp-visual-adjust fp-real-photo">
+            <div class="fp-real-crop-frame">
+              <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=900"
+                   alt="Retrato real dentro de un marco de proporción para foto de identificación" loading="lazy" decoding="async">
+              <span class="fp-crop-guide"></span>
             </div>
             <span class="fp-visual-chip">35 × 45 mm</span>
           </div>
           <div class="fp-showcase-copy">
             <span class="fp-step">02 · AJUSTAR</span>
-            <h3>Elige tamaño y encuadre</h3>
-            <p>Selecciona una proporción, mueve la imagen y ajusta el zoom para preparar el encuadre.</p>
+            <h3>Adapta tamaño y encuadre</h3>
+            <p>Elige una proporción, mueve la imagen y utiliza el zoom para ajustar la posición.</p>
           </div>
         </article>
         <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-export">
-            <div class="fp-export-file">
-              <div class="fp-export-image">
-                <svg viewBox="0 0 120 140" role="img" aria-label="Ilustración de foto preparada para descargar">
-                  <rect x="8" y="7" width="104" height="126" rx="9" fill="#f7dfc8"/>
-                  <circle cx="60" cy="48" r="23" fill="#b96e48"/>
-                  <path d="M25 119c3-27 17-42 35-42s32 15 35 42" fill="#24394b"/>
-                  <path d="M39 46c1-19 12-29 25-27 13 1 20 12 19 27-8-5-15-12-18-19-5 10-14 16-26 19" fill="#392b27"/>
-                </svg>
-              </div>
-              <div class="fp-file-details"><b>foto-lista.jpg</b><span>JPG · 85 KB</span></div>
-              <div class="fp-download-symbol">↓</div>
+          <div class="fp-visual fp-visual-export fp-real-photo">
+            <div class="fp-real-export">
+              <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=420"
+                   alt="Ejemplo de fotografía preparada y comprimida para descargar" loading="lazy" decoding="async">
+              <div class="fp-real-export-info"><b>foto-lista.jpg</b><span>JPG · Tamaño optimizado</span></div>
+              <span class="fp-download-symbol">↓</span>
             </div>
           </div>
           <div class="fp-showcase-copy">
             <span class="fp-step">03 · DESCARGAR</span>
             <h3>Comprime y guarda</h3>
-            <p>Intenta alcanzar 50 KB, 100 KB o 200 KB y descarga el resultado en JPG o PNG.</p>
+            <p>Prepara archivos JPG o PNG y ajusta el peso para los límites de tu formulario.</p>
           </div>
         </article>
       </div>
@@ -762,9 +768,20 @@
     <div class="fp-footer-inner">
       <div class="fp-footer-top">
         <div class="fp-footer-brand">
-          <a href="/" class="fp-footer-logo" aria-label="FotoPerfecta, inicio">
-            <span class="fp-footer-logo-mark">FP</span>
-            <span>Foto<span>Perfecta</span></span>
+          <a href="/" class="fp-footer-brand-link" aria-label="FotoPerfecta, inicio">
+            <span class="fp-footer-brand-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M7 5l1.5-2h7L17 5"/>
+                <path d="M19 8h.01"/>
+              </svg>
+              <i></i>
+            </span>
+            <span class="fp-footer-brand-copy">
+              <strong>Foto<span>Perfecta</span></strong>
+              <small>Editor y Compresor de Fotos</small>
+            </span>
           </a>
           <p>Prepara, ajusta y comprime fotografías para pasaportes, carnés y formularios desde tu navegador.</p>
           <span class="fp-footer-trust"><i></i> Procesamiento local en tu dispositivo</span>
