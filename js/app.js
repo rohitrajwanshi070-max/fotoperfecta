@@ -286,38 +286,91 @@
     }
 
     // LIVE PREVIEW
+    // Show the complete original image and mark the selected crop area.
     function renderPreview() {
 
       if (!originalImage) return;
 
-      const crop = getCrop();
-
-      const previewWidth = 400;
-      const previewHeight = Math.round(
-        previewWidth / currentRatio
+      const imageWidth = originalImage.naturalWidth;
+      const imageHeight = originalImage.naturalHeight;
+      const maxPreviewWidth = 400;
+      const maxPreviewHeight = 320;
+      const scale = Math.min(
+        maxPreviewWidth / imageWidth,
+        maxPreviewHeight / imageHeight
       );
+
+      const previewWidth = Math.max(1, Math.round(imageWidth * scale));
+      const previewHeight = Math.max(1, Math.round(imageHeight * scale));
+      const crop = getCrop();
 
       previewCanvas.width = previewWidth;
       previewCanvas.height = previewHeight;
+      previewCanvas.style.maxWidth = "100%";
+      previewCanvas.style.maxHeight = maxPreviewHeight + "px";
+      previewCanvas.style.width = "auto";
+      previewCanvas.style.height = "auto";
 
-      previewCtx.clearRect(
-        0,
-        0,
-        previewWidth,
-        previewHeight
-      );
+      previewCtx.clearRect(0, 0, previewWidth, previewHeight);
 
+      // Fit the entire source image inside the preview without cropping it.
       previewCtx.drawImage(
         originalImage,
-        crop.x,
-        crop.y,
-        crop.width,
-        crop.height,
         0,
         0,
         previewWidth,
         previewHeight
       );
+
+      // Convert the real crop coordinates to preview coordinates.
+      const frameX = crop.x * scale;
+      const frameY = crop.y * scale;
+      const frameWidth = crop.width * scale;
+      const frameHeight = crop.height * scale;
+
+      // Dim everything outside the selected output frame.
+      previewCtx.fillStyle = "rgba(15, 23, 42, 0.48)";
+      previewCtx.fillRect(0, 0, previewWidth, frameY);
+      previewCtx.fillRect(
+        0,
+        frameY + frameHeight,
+        previewWidth,
+        previewHeight - frameY - frameHeight
+      );
+      previewCtx.fillRect(0, frameY, frameX, frameHeight);
+      previewCtx.fillRect(
+        frameX + frameWidth,
+        frameY,
+        previewWidth - frameX - frameWidth,
+        frameHeight
+      );
+
+      // Clearly outline the exact area that will be exported.
+      previewCtx.save();
+      previewCtx.strokeStyle = "#ffffff";
+      previewCtx.lineWidth = Math.max(1.5, previewWidth / 250);
+      previewCtx.setLineDash([]);
+      previewCtx.strokeRect(
+        frameX + 0.5,
+        frameY + 0.5,
+        Math.max(0, frameWidth - 1),
+        Math.max(0, frameHeight - 1)
+      );
+
+      // Subtle thirds guide inside the crop frame.
+      previewCtx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      previewCtx.lineWidth = 1;
+      previewCtx.beginPath();
+      previewCtx.moveTo(frameX + frameWidth / 3, frameY);
+      previewCtx.lineTo(frameX + frameWidth / 3, frameY + frameHeight);
+      previewCtx.moveTo(frameX + (frameWidth * 2) / 3, frameY);
+      previewCtx.lineTo(frameX + (frameWidth * 2) / 3, frameY + frameHeight);
+      previewCtx.moveTo(frameX, frameY + frameHeight / 3);
+      previewCtx.lineTo(frameX + frameWidth, frameY + frameHeight / 3);
+      previewCtx.moveTo(frameX, frameY + (frameHeight * 2) / 3);
+      previewCtx.lineTo(frameX + frameWidth, frameY + (frameHeight * 2) / 3);
+      previewCtx.stroke();
+      previewCtx.restore();
     }
 
     // CANVAS TO BLOB
