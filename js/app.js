@@ -100,8 +100,8 @@
     // LOAD AND VALIDATE IMAGE
     function loadImage(file) {
 
-      const supportedImageExtension = /\./(jpe?g|png|webp|gif|bmp|avif|heic|heif|tif|tiff)$/i.test(file && file.name ? file.name : "");
-      const isSvg = file && (file.type === "image/svg+xml" || /\./svg$/i.test(file.name));
+      const supportedImageExtension = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tif|tiff)$/i.test(file && file.name ? file.name : "");
+      const isSvg = file && (file.type === "image/svg+xml" || /\.svg$/i.test(file.name));
       const isImageCandidate = file && !isSvg && ((file.type && file.type.startsWith("image/")) || supportedImageExtension);
 
       if (!isImageCandidate) {
