@@ -26,6 +26,16 @@
 
     let currentRatio = 35 / 45;
     let currentPreset = "Pasaporte estándar";
+    let zoomFactor = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDraggingPreview = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomValue = document.getElementById("zoomValue");
+    const resetAdjustmentsBtn = document.getElementById("resetAdjustmentsBtn");
 
     // CURRENT YEAR
     document.getElementById("year").textContent =
@@ -143,6 +153,7 @@
 
         originalImage = img;
         originalFile = file;
+        resetImageAdjustment();
 
         document.getElementById("fileName").textContent = file.name;
 
@@ -191,6 +202,7 @@
 
       originalImage = null;
       originalFile = null;
+      resetImageAdjustment();
 
       if (currentObjectURL) {
         URL.revokeObjectURL(currentObjectURL);
@@ -237,6 +249,7 @@
 
         currentRatio = Number(button.dataset.ratio);
         currentPreset = button.dataset.name;
+        resetImageAdjustment();
 
         if (originalImage) {
           renderPreview();
@@ -244,65 +257,138 @@
       });
     });
 
-    // POSITION SLIDER
-    positionSlider.addEventListener("input", () => {
+    // IMAGE ADJUSTMENT
+    function resetImageAdjustment() {
+      zoomFactor = 1;
+      panX = 0;
+      panY = 0;
+      zoomSlider.value = "1";
+      zoomValue.textContent = "100 %";
+      positionSlider.value = "50";
+    }
 
+    function getImagePlacement(canvasWidth, canvasHeight) {
+      const imageWidth = originalImage.naturalWidth;
+      const imageHeight = originalImage.naturalHeight;
+      const fitScale = Math.min(
+        canvasWidth / imageWidth,
+        canvasHeight / imageHeight
+      );
+      const scale = fitScale * zoomFactor;
+      const drawWidth = imageWidth * scale;
+      const drawHeight = imageHeight * scale;
+      const overflowX = Math.max(0, drawWidth - canvasWidth);
+      const overflowY = Math.max(0, drawHeight - canvasHeight);
+
+      return {
+        x: (canvasWidth - drawWidth) / 2 - panX * overflowX / 2,
+        y: (canvasHeight - drawHeight) / 2 - panY * overflowY / 2,
+        width: drawWidth,
+        height: drawHeight,
+        overflowX,
+        overflowY
+      };
+    }
+
+    function drawAdjustedImage(ctx, canvasWidth, canvasHeight) {
+      const placement = getImagePlacement(canvasWidth, canvasHeight);
+
+      // White canvas preserves the complete photo at the default Fit setting.
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(
+        originalImage,
+        placement.x,
+        placement.y,
+        placement.width,
+        placement.height
+      );
+
+      return placement;
+    }
+
+    // Vertical position slider
+    positionSlider.addEventListener("input", () => {
       if (originalImage && !isProcessing) {
+        panY = (Number(positionSlider.value) - 50) / 50;
         renderPreview();
       }
     });
 
-    // CROP CALCULATION
-    function getCrop() {
+    // Zoom control
+    zoomSlider.addEventListener("input", () => {
+      if (!originalImage || isProcessing) return;
+      zoomFactor = Number(zoomSlider.value);
+      zoomValue.textContent = Math.round(zoomFactor * 100) + " %";
+      renderPreview();
+    });
 
-      if (!originalImage) {
-        throw new Error("No hay ninguna fotografía seleccionada.");
+    // Reset zoom and image position
+    resetAdjustmentsBtn.addEventListener("click", () => {
+      if (isProcessing) return;
+      resetImageAdjustment();
+      if (originalImage) renderPreview();
+    });
+
+    // Drag the photo directly inside the preview (mouse, pen or touch).
+    previewCanvas.style.cursor = "grab";
+    previewCanvas.style.touchAction = "none";
+
+    previewCanvas.addEventListener("pointerdown", (event) => {
+      if (!originalImage || isProcessing) return;
+      isDraggingPreview = true;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      previewCanvas.setPointerCapture(event.pointerId);
+      previewCanvas.style.cursor = "grabbing";
+      event.preventDefault();
+    });
+
+    previewCanvas.addEventListener("pointermove", (event) => {
+      if (!isDraggingPreview || !originalImage || isProcessing) return;
+
+      const rect = previewCanvas.getBoundingClientRect();
+      const canvasScaleX = previewCanvas.width / rect.width;
+      const canvasScaleY = previewCanvas.height / rect.height;
+      const deltaX = (event.clientX - lastPointerX) * canvasScaleX;
+      const deltaY = (event.clientY - lastPointerY) * canvasScaleY;
+      const placement = getImagePlacement(previewCanvas.width, previewCanvas.height);
+
+      if (placement.overflowX > 0) {
+        panX = Math.max(-1, Math.min(1, panX - (2 * deltaX / placement.overflowX)));
+      }
+      if (placement.overflowY > 0) {
+        panY = Math.max(-1, Math.min(1, panY - (2 * deltaY / placement.overflowY)));
+        positionSlider.value = String(Math.round(50 + panY * 50));
       }
 
-      const imgW = originalImage.naturalWidth;
-      const imgH = originalImage.naturalHeight;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      renderPreview();
+      previewCanvas.style.cursor = "grabbing";
+      event.preventDefault();
+    });
 
-      let cropW;
-      let cropH;
-
-      if (imgW / imgH > currentRatio) {
-        cropH = imgH;
-        cropW = cropH * currentRatio;
-      } else {
-        cropW = imgW;
-        cropH = cropW / currentRatio;
-      }
-
-      const maxY = imgH - cropH;
-      const offsetY = maxY * (Number(positionSlider.value) / 100);
-      const cropX = (imgW - cropW) / 2;
-
-      return {
-        x: cropX,
-        y: offsetY,
-        width: cropW,
-        height: cropH
-      };
+    function stopPreviewDrag() {
+      isDraggingPreview = false;
+      previewCanvas.style.cursor = "grab";
     }
 
-    // LIVE PREVIEW
-    // Show the complete original image and mark the selected crop area.
-    function renderPreview() {
+    previewCanvas.addEventListener("pointerup", stopPreviewDrag);
+    previewCanvas.addEventListener("pointercancel", stopPreviewDrag);
+    previewCanvas.addEventListener("lostpointercapture", stopPreviewDrag);
 
+    // LIVE PREVIEW: exact output ratio, with Fit as the no-crop default.
+    function renderPreview() {
       if (!originalImage) return;
 
-      const imageWidth = originalImage.naturalWidth;
-      const imageHeight = originalImage.naturalHeight;
-      const maxPreviewWidth = 400;
-      const maxPreviewHeight = 320;
-      const scale = Math.min(
-        maxPreviewWidth / imageWidth,
-        maxPreviewHeight / imageHeight
+      const maxPreviewWidth = 320;
+      const maxPreviewHeight = 340;
+      const previewWidth = Math.max(
+        120,
+        Math.min(maxPreviewWidth, Math.round(maxPreviewHeight * currentRatio))
       );
-
-      const previewWidth = Math.max(1, Math.round(imageWidth * scale));
-      const previewHeight = Math.max(1, Math.round(imageHeight * scale));
-      const crop = getCrop();
+      const previewHeight = Math.max(1, Math.round(previewWidth / currentRatio));
 
       previewCanvas.width = previewWidth;
       previewCanvas.height = previewHeight;
@@ -311,66 +397,7 @@
       previewCanvas.style.width = "auto";
       previewCanvas.style.height = "auto";
 
-      previewCtx.clearRect(0, 0, previewWidth, previewHeight);
-
-      // Fit the entire source image inside the preview without cropping it.
-      previewCtx.drawImage(
-        originalImage,
-        0,
-        0,
-        previewWidth,
-        previewHeight
-      );
-
-      // Convert the real crop coordinates to preview coordinates.
-      const frameX = crop.x * scale;
-      const frameY = crop.y * scale;
-      const frameWidth = crop.width * scale;
-      const frameHeight = crop.height * scale;
-
-      // Dim everything outside the selected output frame.
-      previewCtx.fillStyle = "rgba(15, 23, 42, 0.48)";
-      previewCtx.fillRect(0, 0, previewWidth, frameY);
-      previewCtx.fillRect(
-        0,
-        frameY + frameHeight,
-        previewWidth,
-        previewHeight - frameY - frameHeight
-      );
-      previewCtx.fillRect(0, frameY, frameX, frameHeight);
-      previewCtx.fillRect(
-        frameX + frameWidth,
-        frameY,
-        previewWidth - frameX - frameWidth,
-        frameHeight
-      );
-
-      // Clearly outline the exact area that will be exported.
-      previewCtx.save();
-      previewCtx.strokeStyle = "#ffffff";
-      previewCtx.lineWidth = Math.max(1.5, previewWidth / 250);
-      previewCtx.setLineDash([]);
-      previewCtx.strokeRect(
-        frameX + 0.5,
-        frameY + 0.5,
-        Math.max(0, frameWidth - 1),
-        Math.max(0, frameHeight - 1)
-      );
-
-      // Subtle thirds guide inside the crop frame.
-      previewCtx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-      previewCtx.lineWidth = 1;
-      previewCtx.beginPath();
-      previewCtx.moveTo(frameX + frameWidth / 3, frameY);
-      previewCtx.lineTo(frameX + frameWidth / 3, frameY + frameHeight);
-      previewCtx.moveTo(frameX + (frameWidth * 2) / 3, frameY);
-      previewCtx.lineTo(frameX + (frameWidth * 2) / 3, frameY + frameHeight);
-      previewCtx.moveTo(frameX, frameY + frameHeight / 3);
-      previewCtx.lineTo(frameX + frameWidth, frameY + frameHeight / 3);
-      previewCtx.moveTo(frameX, frameY + (frameHeight * 2) / 3);
-      previewCtx.lineTo(frameX + frameWidth, frameY + (frameHeight * 2) / 3);
-      previewCtx.stroke();
-      previewCtx.restore();
+      drawAdjustedImage(previewCtx, previewWidth, previewHeight);
     }
 
     // CANVAS TO BLOB
@@ -440,7 +467,6 @@
           throw new Error("El formato seleccionado no es válido.");
         }
 
-        const crop = getCrop();
         const maxBytes = targetKB * 1024;
 
         let outputWidth = 700;
@@ -478,24 +504,9 @@
           canvas.width = outputWidth;
           canvas.height = outputHeight;
 
-          if (format === "image/jpeg") {
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, outputWidth, outputHeight);
-          } else {
-            ctx.clearRect(0, 0, outputWidth, outputHeight);
-          }
-
-          ctx.drawImage(
-            originalImage,
-            crop.x,
-            crop.y,
-            crop.width,
-            crop.height,
-            0,
-            0,
-            outputWidth,
-            outputHeight
-          );
+          // Use exactly the same Fit/zoom/drag placement as the live preview.
+          // White background is intentional so the full source photo is retained.
+          drawAdjustedImage(ctx, outputWidth, outputHeight);
 
           const qualities = format === "image/jpeg"
             ? [0.92, 0.85, 0.78, 0.70, 0.60, 0.50, 0.40, 0.30, 0.20]

@@ -415,18 +415,36 @@
           </div>
         </div>
 
-        <!-- POSITION -->
-        <div class="mt-7">
-          <label for="positionSlider" class="font-bold text-sm text-slate-800 block mb-3">
-            Ajustar la posición vertical
+        <!-- MANUAL IMAGE ADJUSTMENT -->
+        <div class="mt-7 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <label for="zoomSlider" class="font-bold text-sm text-slate-800">
+              Ajuste manual de fotografía
+            </label>
+            <button id="resetAdjustmentsBtn" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">
+              Restablecer
+            </button>
+          </div>
+          <label for="zoomSlider" class="block text-xs font-semibold text-slate-600 mb-2">
+            Zoom: <span id="zoomValue">100 %</span>
+          </label>
+          <input type="range" id="zoomSlider" min="1" max="3" step="0.01" value="1" class="w-full">
+          <div class="flex justify-between text-xs text-slate-400 mt-1">
+            <span>Mostrar toda la foto</span>
+            <span>Acercar</span>
+          </div>
+          <label for="positionSlider" class="font-semibold text-xs text-slate-600 block mt-4 mb-2">
+            Posición vertical
           </label>
           <input type="range" id="positionSlider" min="0" max="100" value="50" class="w-full">
-          <div class="flex justify-between text-xs text-slate-400 mt-2">
-            <span>Parte superior</span>
+          <div class="flex justify-between text-xs text-slate-400 mt-1">
+            <span>Arriba</span>
             <span>Centro</span>
-            <span>Parte inferior</span>
+            <span>Abajo</span>
           </div>
-          <p class="text-xs text-slate-400 mt-2">Desliza para ajustar el encuadre de tu fotografía.</p>
+          <p class="text-xs text-slate-500 mt-3">
+            Arrastra la fotografía dentro del marco para moverla. Usa el zoom para acercar o alejar. Al iniciar, la foto completa se ajusta sin recortarse; si necesitas conservarla completa, mantén el zoom en 100 %.
+          </p>
         </div>
 
         <!-- COMPRESSION -->
