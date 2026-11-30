@@ -415,6 +415,8 @@
         }
 
         let finalBlob = null;
+        let finalWidth = outputWidth;
+        let finalHeight = outputHeight;
         let success = false;
 
         // COMPRESSION ATTEMPTS
@@ -456,10 +458,14 @@
 
             if (!finalBlob || blob.size < finalBlob.size) {
               finalBlob = blob;
+              finalWidth = outputWidth;
+              finalHeight = outputHeight;
             }
 
             if (blob.size <= maxBytes) {
               finalBlob = blob;
+              finalWidth = outputWidth;
+              finalHeight = outputHeight;
               success = true;
               break;
             }
@@ -509,8 +515,8 @@
         document.getElementById("resultDetails").textContent =
           "Tamaño final: " + actualKB + " KB. " +
           "Formato: " + extension.toUpperCase() + ". " +
-          "Dimensiones: " + outputWidth + " × " +
-          outputHeight + " píxeles. " +
+          "Dimensiones: " + finalWidth + " × " +
+          finalHeight + " píxeles. " +
           "Tamaño seleccionado: " + currentPreset + ".";
 
         document.getElementById("resultInfo").classList.remove("hidden");
