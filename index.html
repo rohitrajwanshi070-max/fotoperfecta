@@ -7,7 +7,7 @@
 
   <title>FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte</title>
 
-  <meta name="description" content="Comprime imágenes gratis online con FotoPerfecta. Reduce el tamaño de tus fotos y prepara fotos de pasaporte fácilmente, sin perder calidad.">
+  <meta name="description" content="Comprime imágenes y prepara fotografías para documentos con controles de recorte y exportación desde tu navegador. Revisa siempre los requisitos oficiales del trámite.">
 
   <meta name="robots" content="index, follow">
   <meta name="author" content="FotoPerfecta">
@@ -110,7 +110,7 @@
           "name": "¿Se envían mis fotografías a algún servidor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. La página carga Tailwind CSS desde un servicio externo y el proveedor de alojamiento puede recopilar datos técnicos de acceso."
+            "text": "Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. El editor procesa la imagen seleccionada en tu navegador. Los servicios externos, incluida la publicidad, pueden tratar datos técnicos o utilizar cookies; consulta nuestra Política de privacidad."
           }
         },
         {
@@ -138,7 +138,7 @@
   <!-- Open Graph SEO -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte">
-  <meta property="og:description" content="Comprime imágenes gratis online y prepara fotos de pasaporte fácilmente con FotoPerfecta.">
+  <meta property="og:description" content="Recorta, ajusta y comprime fotografías para documentos con FotoPerfecta, una herramienta gratuita que funciona en tu navegador.">
   <meta property="og:url" content="https://fotoperfecta.online/">
 
   <!-- Twitter SEO -->
@@ -148,7 +148,7 @@
   <meta name="twitter:title" content="FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte">
   <meta name="twitter:description" content="Comprime imágenes gratis online y prepara fotos de pasaporte fácilmente con FotoPerfecta.">
 
-  <!-- External Tailwind CSS: will be moved locally in a later security step -->
+  <!-- Local compiled CSS -->
   <link rel="stylesheet" href="/css/style.css">
   <style>
     body {
@@ -392,7 +392,7 @@
               </div>
             </button>
 
-            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="1" data-name="Pasaporte de Estados Unidos y Latinoamérica">
+            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="1" data-name="Formato cuadrado">
               <div class="flex justify-between items-center">
                 <div>
                   <p class="font-bold text-sm">Pasaporte de Estados Unidos y Latinoamérica</p>
@@ -519,6 +519,18 @@
         <p>✓ Mantén una expresión facial natural.</p>
         <p>✓ Comprueba las dimensiones exigidas por la institución.</p>
       </div>
+    </section>
+
+
+    <!-- PHOTO PREPARATION DETAILS -->
+    <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
+      <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-4">Antes de preparar tu fotografía</h2>
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">Los requisitos de una fotografía para pasaporte, visado, carné o formulario no son iguales en todos los países ni en todas las instituciones. Antes de editar, consulta la página oficial del trámite y anota las dimensiones, el formato permitido, el peso máximo y las reglas de fondo y encuadre.</p>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><h3 class="font-bold text-slate-900 mb-2">Proporción y tamaño físico</h3><p class="text-sm text-slate-600 leading-relaxed">Los presets de esta herramienta ajustan la proporción del recorte. No establecen por sí solos un tamaño físico de impresión ni garantizan metadatos DPI/PPI. Si el formulario exige píxeles concretos o una resolución de impresión, comprueba esos datos por separado.</p></div>
+        <div><h3 class="font-bold text-slate-900 mb-2">Calidad y peso del archivo</h3><p class="text-sm text-slate-600 leading-relaxed">Reducir demasiado un JPG puede suavizar detalles del rostro. Utiliza el límite de peso solicitado, elige un formato aceptado y revisa el archivo descargado antes de subirlo. Si el editor no alcanza el límite, no asumas que el resultado cumple el requisito.</p></div>
+      </div>
+      <p class="text-sm text-slate-600 mt-4">Consulta nuestras <a class="text-indigo-600 font-semibold underline" href="/guias.html">guías prácticas de fotografía</a> para conocer la diferencia entre milímetros, píxeles y DPI, cómo preparar la iluminación y cómo revisar un archivo.</p>
     </section>
 
     <!-- FAQ -->
