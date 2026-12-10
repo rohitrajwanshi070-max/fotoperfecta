@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | FotoPerfecta</title>
+  <meta name="description" content="Questions, bug reports or tool ideas? Contact FotoPerfecta. Tell us the tool, your device and your browser so we can help quickly.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#17283B">
+  <link rel="canonical" href="https://fotoperfecta.online/html/contact-us.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FotoPerfecta">
+  <meta property="og:title" content="Contact Us | FotoPerfecta">
+  <meta property="og:description" content="Questions, bug reports or tool ideas? Get in touch with FotoPerfecta.">
+  <meta property="og:url" content="https://fotoperfecta.online/html/contact-us.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Contact Us | FotoPerfecta">
+  <meta name="twitter:description" content="Questions, bug reports or tool ideas? Get in touch with FotoPerfecta.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23F4C542'/%3E%3Cpath d='M13 29V11h13.5v4.2H17.6v3.4h7.4v4.1h-7.4V29z' fill='%2317283B'/%3E%3Ccircle cx='28.5' cy='27.5' r='3.4' fill='%23E88924' stroke='%2317283B' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5790048154202416" crossorigin="anonymous"></script>
+
+  <script defer src="../javascript/utils.js"></script>
+  <script defer src="../javascript/tools.js"></script>
+  <script defer src="../javascript/navigation.js"></script>
+  <script defer src="../javascript/upload.js"></script>
+  <script defer src="../javascript/consent.js"></script>
+  <script defer src="../javascript/ads.js"></script>
+  <script defer src="../javascript/seo.js"></script>
+  <script defer src="../javascript/main.js"></script>
+</head>
+<body data-page="contact-us" data-root="../" data-crumb="Contact Us">
+  <noscript><p class="notice">FotoPerfecta’s tools need JavaScript. Please turn on JavaScript in your browser to use them.</p></noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container"><nav class="breadcrumbs" data-fp-breadcrumbs></nav></div>
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Questions, bug reports or ideas for a new tool? We would like to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+
+        <div class="alert alert-warn" role="note" data-fp-email-missing>
+          <span data-icon="alert" data-size="20" aria-hidden="true"></span>
+          <p>The contact email address has not been set up yet, so this form is switched off. The site owner needs to add it in the form’s <strong>data-email</strong> setting in this page’s HTML.</p>
+        </div>
+
+        <div class="contact-grid page-block">
+          <div class="card">
+            <h2>Send a message</h2>
+            <p class="hint">When you press the button, your own email app opens with the message ready. You send it from there. This website does not store your message.</p>
+
+            <!-- EDIT HERE: put your contact email between the quotes of data-email, for example data-email="hello@yourdomain.com" -->
+            <form data-fp-mailto data-email="" novalidate>
+              <div class="field">
+                <label for="c-name">Your name</label>
+                <input class="input" id="c-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="c-email">Your email address</label>
+                <input class="input" id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="c-topic">Topic</label>
+                <select class="select" id="c-topic" name="topic">
+                  <option>General question</option>
+                  <option>Report a problem</option>
+                  <option>Suggest a tool or feature</option>
+                  <option>Advertising or business</option>
+                  <option>Privacy request</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-message">Message</label>
+                <textarea class="textarea" id="c-message" name="message" maxlength="1500" required></textarea>
+              </div>
+              <div class="alert" data-fp-form-status role="status" aria-live="polite" hidden><p></p></div>
+              <div class="action-bar">
+                <button class="btn btn-primary" type="submit">Open my email app</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Before you write</h2>
+            <div class="prose">
+              <p>A few details help us understand and fix things faster:</p>
+              <ul>
+                <li>Which tool or page were you using?</li>
+                <li>What happened, and what did you expect?</li>
+                <li>Your device and browser, for example “Chrome on Windows”.</li>
+              </ul>
+              <p><strong>Please do not send private documents, photos or passwords.</strong></p>
+              <p>For privacy questions, choose “Privacy request” as the topic. You can read how we handle data in the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="All tools">
+      <div class="container" data-fp-render="all-tools"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

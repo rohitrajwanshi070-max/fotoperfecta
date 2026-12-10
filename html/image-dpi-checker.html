@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image DPI Checker – Check Stored DPI | FotoPerfecta</title>
+  <meta name="description" content="Check the DPI stored inside a JPG, PNG or BMP file, with the print size it implies. Free, private and done in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#17283B">
+  <link rel="canonical" href="https://fotoperfecta.online/html/image-dpi-checker.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FotoPerfecta">
+  <meta property="og:title" content="Image DPI Checker – Check Stored DPI | FotoPerfecta">
+  <meta property="og:description" content="Check the DPI stored inside a JPG, PNG or BMP file, right in your browser.">
+  <meta property="og:url" content="https://fotoperfecta.online/html/image-dpi-checker.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Image DPI Checker – Check Stored DPI | FotoPerfecta">
+  <meta name="twitter:description" content="Check the DPI stored inside a JPG, PNG or BMP file, right in your browser.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23F4C542'/%3E%3Cpath d='M13 29V11h13.5v4.2H17.6v3.4h7.4v4.1h-7.4V29z' fill='%2317283B'/%3E%3Ccircle cx='28.5' cy='27.5' r='3.4' fill='%23E88924' stroke='%2317283B' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5790048154202416" crossorigin="anonymous"></script>
+
+  <script defer src="../javascript/utils.js"></script>
+  <script defer src="../javascript/tools.js"></script>
+  <script defer src="../javascript/navigation.js"></script>
+  <script defer src="../javascript/upload.js"></script>
+  <script defer src="../javascript/toolkit.js"></script>
+  <script defer src="../javascript/image-tools.js"></script>
+  <script defer src="../javascript/consent.js"></script>
+  <script defer src="../javascript/ads.js"></script>
+  <script defer src="../javascript/seo.js"></script>
+  <script defer src="../javascript/main.js"></script>
+</head>
+<body data-page="tool" data-nav="all-tools" data-tool="image-dpi-checker" data-faq-schema data-root="../">
+  <noscript><p class="notice">FotoPerfecta’s tools need JavaScript. Please turn on JavaScript in your browser to use them.</p></noscript>
+
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" data-fp-breadcrumbs></nav>
+
+      <div class="page-title">
+        <span class="tool-icon xl" data-icon="search" data-size="30" aria-hidden="true"></span>
+        <h1>Image DPI Checker</h1>
+        <p>Find out what DPI is stored inside your picture files and what print size that means.</p>
+      </div>
+
+      <div data-fp-tool-ui></div>
+
+      <div class="ad-slot" data-fp-ad="tool-below"></div>
+
+      <div class="info-grid">
+        <section class="card" aria-labelledby="formats-title">
+          <h2 id="formats-title">Supported formats</h2>
+          <p><strong>DPI can be read from:</strong></p>
+          <div class="format-list"><span class="format">JPG</span><span class="format">PNG</span><span class="format">BMP</span></div>
+          <p class="page-block"><strong>Other formats you can add:</strong></p>
+          <div class="format-list"><span class="format">WebP</span><span class="format">GIF</span><span class="format">SVG</span><span class="format">AVIF</span></div>
+          <p class="hint page-block">Those formats do not normally store a DPI value, so the result will say so. Up to 50 MB per file. This tool only reads your file. It does not change DPI.</p>
+        </section>
+        <section class="card" aria-labelledby="how-title">
+          <h2 id="how-title">How to use</h2>
+          <ol class="steps-list">
+            <li>Add your images by dragging them in or pressing <strong>Choose Files</strong>.</li>
+            <li>Press <strong>Check DPI</strong>.</li>
+            <li>Read the stored DPI and the print sizes, or press <strong>Copy details</strong>.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <section class="section-tight" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head center"><div><h2 id="faq-title">Frequently asked questions</h2></div></div>
+        <div class="faq">
+          <details>
+            <summary>What is DPI?</summary>
+            <p>DPI means dots per inch. In an image file it is a note about how large the picture should print: the number of pixels divided by the DPI gives the print size in inches.</p>
+          </details>
+          <details>
+            <summary>Does a higher DPI mean better quality?</summary>
+            <p>Not by itself. DPI is only a label. The quality depends on how many pixels the picture has. Changing the DPI note does not add detail.</p>
+          </details>
+          <details>
+            <summary>Why does my file say “None found”?</summary>
+            <p>Many pictures, especially screenshots and images saved from the web, have no DPI note. Formats such as WebP and GIF do not normally store one at all. Programs then guess, often using 72 or 96 DPI.</p>
+          </details>
+          <details>
+            <summary>Why do I see two different values?</summary>
+            <p>A JPG can hold its DPI in more than one place, such as its JFIF header and its EXIF data, and the two do not always agree. We show each one and use the EXIF value as the main one when it exists.</p>
+          </details>
+          <details>
+            <summary>What DPI do I need for printing?</summary>
+            <p>Around 300 DPI is common for sharp photo prints. Use the “Print size at 300 DPI” line to see how large your picture can print at that quality.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="related-title">Related Tools</h2></div></div>
+        <div class="grid grid-auto" data-fp-render="related" data-limit="4"></div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="All tools">
+      <div class="container" data-fp-render="all-tools"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

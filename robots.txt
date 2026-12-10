@@ -1,5 +1,9 @@
-
+# FotoPerfecta – robots.txt
 User-agent: *
+Allow: /
+
+# Lets Google's AdSense crawler read pages so ads can be matched to the content.
+User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://fotoperfecta.online/sitemap.xml

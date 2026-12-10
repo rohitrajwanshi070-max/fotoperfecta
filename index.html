@@ -1,837 +1,289 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#15283b">
-
-  <title>FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte</title>
-
-  <meta name="description" content="Comprime imágenes y prepara fotografías para documentos con controles de recorte y exportación desde tu navegador. Revisa siempre los requisitos oficiales del trámite.">
-
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="FotoPerfecta">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FotoPerfecta – Free Online Image, PDF &amp; File Tools</title>
+  <meta name="description" content="FotoPerfecta is a free online toolbox to compress, resize, convert, edit and manage images, PDFs and files. Free Tools. Perfect Results.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#17283B">
   <link rel="canonical" href="https://fotoperfecta.online/">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://fotoperfecta.online/#website",
-      "url": "https://fotoperfecta.online/",
-      "name": "FotoPerfecta",
-      "description": "Herramienta gratuita en línea para comprimir imágenes y preparar fotografías para pasaporte y documentos directamente desde el navegador.",
-      "inLanguage": "es",
-      "publisher": { "@id": "https://fotoperfecta.online/#organization" }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://fotoperfecta.online/#organization",
-      "name": "FotoPerfecta",
-      "url": "https://fotoperfecta.online/",
-      "email": "rohitrajwanshi070@gmail.com",
-      "description": "Proyecto independiente que ofrece una herramienta gratuita para comprimir imágenes y preparar fotografías para documentos."
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://fotoperfecta.online/#webapp",
-      "name": "FotoPerfecta",
-      "url": "https://fotoperfecta.online/",
-      "description": "Compresor de imágenes y editor de fotos para pasaporte que funciona directamente en el navegador.",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Any modern web browser",
-      "browserRequirements": "Requiere JavaScript y HTML5 Canvas",
-      "inLanguage": "es",
-      "offers": {
-        "@type": "Offer",
-        "price": "0"
-      },
-      "featureList": [
-        "Comprimir imágenes a 50 KB, 100 KB o 200 KB",
-        "Recortar fotografías según proporciones predefinidas",
-        "Ajustar la posición vertical del encuadre",
-        "Mover la fotografía arrastrándola en la vista previa y ajustar el zoom",
-        "Cargar JPG, PNG, WebP, GIF, BMP y AVIF; HEIC/HEIF y TIFF cuando el navegador pueda decodificarlos",
-        "Descargar en formato JPG o PNG",
-        "Procesamiento local en el navegador, sin registro"
-      ],
-      "publisher": { "@id": "https://fotoperfecta.online/#organization" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://fotoperfecta.online/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://fotoperfecta.online/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://fotoperfecta.online/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué tamaño debe tener una fotografía para pasaporte?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Las dimensiones dependen del país y de la institución que solicita la fotografía. Algunos formatos habituales son 35 × 45 mm y 51 × 51 mm (2 × 2 pulgadas) para el pasaporte de Estados Unidos. Comprueba siempre los requisitos oficiales antes de presentar tu fotografía."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuál es el fondo adecuado para una fotografía de pasaporte?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Generalmente se solicita un fondo blanco o de color claro, uniforme y sin elementos que distraigan. Los requisitos exactos pueden variar según el país."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo puedo reducir una fotografía a menos de 50 KB?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sube tu fotografía, selecciona las dimensiones deseadas y elige la opción «Menos de 50 KB». Después, pulsa «Comprimir y descargar». La herramienta ajustará la calidad y, cuando sea necesario, las dimensiones en píxeles para intentar alcanzar el tamaño solicitado."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué formatos de imagen puedo subir?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Puedes intentar cargar JPG, PNG, WebP, GIF, BMP, AVIF y otros formatos de imagen que admita tu navegador. GIF se procesa como una imagen fija. La compatibilidad con HEIC/HEIF y TIFF depende del navegador y del dispositivo. Si el navegador no puede abrir un archivo, prueba a convertirlo primero a JPG o PNG. La descarga final está disponible en JPG o PNG."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Se envían mis fotografías a algún servidor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. Los servicios externos, incluida la publicidad, pueden tratar datos técnicos o utilizar cookies; consulta nuestra Política de privacidad."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿La herramienta garantiza que mi fotografía sea aceptada?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No se puede garantizar la aceptación. Algunas autoridades, como el Departamento de Estado de EE. UU., exigen una fotografía original sin ediciones digitales. Otras instituciones pueden tener reglas distintas. Comprueba las instrucciones oficiales del país y del trámite antes de utilizar una imagen editada."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Puedo utilizar esta herramienta desde mi teléfono móvil?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. La herramienta está diseñada para funcionar en teléfonos móviles, tabletas y ordenadores con un navegador moderno."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 
-  <!-- Open Graph SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte">
-  <meta property="og:description" content="Recorta, ajusta y comprime fotografías para documentos con FotoPerfecta, una herramienta gratuita que funciona en tu navegador.">
+  <meta property="og:site_name" content="FotoPerfecta">
+  <meta property="og:title" content="FotoPerfecta – Free Online Image, PDF &amp; File Tools">
+  <meta property="og:description" content="Compress, resize, convert, edit and manage your images, PDFs and documents in one place.">
   <meta property="og:url" content="https://fotoperfecta.online/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FotoPerfecta – Free Online Image, PDF &amp; File Tools">
+  <meta name="twitter:description" content="Compress, resize, convert, edit and manage your images, PDFs and documents in one place.">
 
-  <!-- Twitter SEO -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://fotoperfecta.online/fotoperfecta-social-preview.png">
-  <meta name="twitter:image" content="https://fotoperfecta.online/fotoperfecta-social-preview.png">
-  <meta name="twitter:title" content="FotoPerfecta - Compresor de Imágenes Gratis y Foto de Pasaporte">
-  <meta name="twitter:description" content="Comprime imágenes gratis online y prepara fotos de pasaporte fácilmente con FotoPerfecta.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23F4C542'/%3E%3Cpath d='M13 29V11h13.5v4.2H17.6v3.4h7.4v4.1h-7.4V29z' fill='%2317283B'/%3E%3Ccircle cx='28.5' cy='27.5' r='3.4' fill='%23E88924' stroke='%2317283B' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
 
-  <!-- Local compiled CSS -->
-  <link rel="stylesheet" href="/css/style.css">
-  <style>
-    body {
-      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-      scroll-behavior: smooth;
-    }
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5790048154202416" crossorigin="anonymous"></script>
 
-    .drop-zone {
-      border: 2px dashed #cbd5e1;
-      transition: all .25s ease;
-    }
-
-    .drop-zone.dragover {
-      border-color: #4f46e5;
-      background: #eef2ff;
-      transform: scale(1.01);
-    }
-
-    .preset {
-      transition: all .2s ease;
-    }
-
-    .preset:hover {
-      border-color: #818cf8;
-      transform: translateY(-2px);
-    }
-
-    .preset.active {
-      border-color: #4f46e5;
-      background: #eef2ff;
-      color: #4338ca;
-      box-shadow: 0 0 0 2px rgba(79,70,229,.08);
-    }
-
-    canvas {
-      max-width: 100%;
-      height: auto;
-    }
-
-    input[type="range"] {
-      accent-color: #4f46e5;
-      cursor: pointer;
-    }
-
-    details summary {
-      list-style: none;
-    }
-
-    details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details[open] .faq-icon {
-      transform: rotate(180deg);
-    }
-
-    .faq-icon {
-      transition: transform .2s ease;
-    }
-
-    section[id] {
-      scroll-margin-top: 100px;
-    }
-  </style>
-  <link rel="stylesheet" href="/css/premium.css">
-
-  <style>
-
-    /* Real photo examples and header-matched footer identity */
-    .fp-real-photo{padding:20px}
-    .fp-real-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
-    .fp-photo-label{position:absolute;left:16px;bottom:14px;padding:7px 11px;border-radius:30px;background:#17283be8;color:#fff;font-size:9px;font-weight:850;letter-spacing:.08em}
-    .fp-real-photo .fp-upload-mark{right:calc(50% - 90px);bottom:20px;margin:0;z-index:2}
-    .fp-real-crop-frame{height:166px;width:124px;padding:5px;border:3px solid #e87922;border-radius:10px;background:#fff;overflow:hidden;position:relative;box-shadow:0 14px 30px rgba(42,47,53,.16)}
-    .fp-real-crop-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%}
-    .fp-crop-guide{position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.9);box-shadow:0 0 0 999px rgba(23,40,59,.12);pointer-events:none}
-    .fp-real-export{display:flex;align-items:center;gap:14px;padding:13px;background:#fff;border:1px solid #f0dfc6;border-radius:15px;box-shadow:0 14px 30px rgba(42,47,53,.13);position:relative;max-width:270px}
-    .fp-real-export>img{width:76px;height:94px;object-fit:cover;object-position:center 25%;border-radius:7px}
-    .fp-real-export-info{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .fp-real-export-info b{font-size:12px;color:#17283b}
-    .fp-real-export-info span{font-size:10px;color:#7b8794}
-    .fp-footer-brand-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-    .fp-footer-brand-icon{position:relative;width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#3b82f6,#4f46e5 58%,#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(79,70,229,.24);flex:none}
-    .fp-footer-brand-icon>i{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#34d399;border:2px solid #17283b}
-    .fp-footer-brand-copy{display:flex;flex-direction:column;gap:4px}
-    .fp-footer-brand-copy strong{font-size:21px;line-height:1.1;font-weight:850;letter-spacing:-.04em;color:#fff}
-    .fp-footer-brand-copy strong span{color:#ffc64a}
-    .fp-footer-brand-copy small{font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#b7c2ce;white-space:nowrap}
-    @media(max-width:640px){.fp-footer-brand-copy strong{font-size:19px}.fp-footer-brand-copy small{font-size:8px}.fp-real-export{max-width:260px}}
-
-    .fp-showcase{margin:34px 0 30px;padding:36px 0 10px}
-    .fp-showcase-heading{text-align:center;max-width:720px;margin:0 auto 25px}
-    .fp-eyebrow,.fp-step{font-size:10px;font-weight:850;letter-spacing:.15em;color:#b95c12}
-    .fp-showcase-heading h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.15;font-weight:850;letter-spacing:-.04em;color:#17283b;margin:10px 0}
-    .fp-showcase-heading p{color:#697889;font-size:14px}
-    .fp-showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .fp-showcase-card{overflow:hidden;background:#fff;border:1px solid #f0e3d0;border-radius:20px;box-shadow:0 12px 30px rgba(45,40,30,.055)}
-    .fp-visual{height:205px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#fff7e9,#f7e5c8)}
-    .fp-photo-sheet{width:105px;height:130px;background:#fff;padding:7px;border-radius:9px;box-shadow:0 14px 30px rgba(42,47,53,.16);transform:rotate(-5deg);position:relative}
-    .fp-photo-sheet svg,.fp-crop-frame svg,.fp-export-image svg{width:100%;height:100%;display:block}
-    .fp-photo-original>span{position:absolute;bottom:-10px;left:25px;background:#17283b;color:#fff;padding:4px 9px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em}
-    .fp-upload-mark{position:absolute;margin:90px 0 0 95px;width:36px;height:36px;border-radius:50%;background:#f4bd36;color:#17283b;font-size:26px;line-height:34px;text-align:center;box-shadow:0 5px 14px #b96e4840}
-    .fp-crop-frame{width:112px;height:142px;padding:5px;border:3px solid #e87922;border-radius:10px;background:#fff;position:relative;box-shadow:0 14px 30px rgba(42,47,53,.14)}
-    .fp-corner{position:absolute;width:13px;height:13px;border-color:#17283b;border-style:solid}
-    .fp-corner-tl{top:-5px;left:-5px;border-width:3px 0 0 3px}.fp-corner-tr{top:-5px;right:-5px;border-width:3px 3px 0 0}
-    .fp-corner-bl{bottom:-5px;left:-5px;border-width:0 0 3px 3px}.fp-corner-br{bottom:-5px;right:-5px;border-width:0 3px 3px 0}
-    .fp-visual-chip{position:absolute;bottom:20px;right:calc(50% - 85px);background:#17283b;color:#ffdf91;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:800}
-    .fp-export-file{display:flex;align-items:center;gap:12px;background:#fff;padding:14px;border:1px solid #f0dfc6;border-radius:15px;box-shadow:0 14px 30px rgba(42,47,53,.13);position:relative}
-    .fp-export-image{width:65px;height:80px;border-radius:6px;overflow:hidden}
-    .fp-file-details{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#17283b}.fp-file-details span{color:#7b8794}
-    .fp-download-symbol{position:absolute;right:-10px;bottom:-10px;width:34px;height:34px;border-radius:50%;background:#f4bd36;color:#17283b;font-size:22px;font-weight:900;text-align:center;line-height:32px;border:3px solid #fff}
-    .fp-showcase-copy{padding:20px 21px 22px}
-    .fp-showcase-copy h3{font-size:17px;font-weight:850;color:#17283b;margin:7px 0}
-    .fp-showcase-copy p{font-size:13px;line-height:1.7;color:#687789}
-    .fp-showcase-note{text-align:center;font-size:11px;color:#8993a0;margin-top:17px}
-    .fp-footer{background:#17283b;color:#d8e0e8;margin-top:30px;padding:54px 22px 22px}
-    .fp-footer-inner{max-width:1152px;margin:0 auto}
-    .fp-footer-top{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.2fr;gap:38px;padding-bottom:38px}
-    .fp-footer-logo{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:22px;font-weight:900;letter-spacing:-.04em}
-    .fp-footer-logo>span:last-child>span{color:#ffc64a}
-    .fp-footer-logo-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(140deg,#f4bd36,#e87922);color:#17283b;font-size:14px;letter-spacing:-.05em}
-    .fp-footer-brand>p{font-size:13px;line-height:1.8;color:#b7c2ce;max-width:300px;margin:15px 0}
-    .fp-footer-trust{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:#ffe0a0;background:#ffffff0d;border:1px solid #ffffff1a;padding:8px 11px;border-radius:30px}
-    .fp-footer-trust i{width:7px;height:7px;border-radius:50%;background:#f4bd36}
-    .fp-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-    .fp-footer-column h3{color:#ffc64a;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin:7px 0 4px}
-    .fp-footer-column a{font-size:12px;line-height:1.5;color:#c1ccd6;text-decoration:none;transition:color .18s}
-    .fp-footer-column a:hover{color:#ffc64a}
-    .fp-footer-bottom{border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff14;padding:19px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;color:#9eacba}
-    .fp-footer-disclaimer{font-size:10px;color:#8292a2;line-height:1.6;margin-top:15px}
-    @media(max-width:800px){.fp-footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.fp-footer-brand{grid-column:1/-1}}
-    @media(max-width:640px){.fp-showcase{padding-top:22px}.fp-showcase-grid{grid-template-columns:1fr;gap:14px}.fp-visual{height:185px}.fp-showcase-copy{padding:17px}.fp-footer{padding:38px 20px 20px}.fp-footer-top{grid-template-columns:1fr 1fr;gap:25px 18px}.fp-footer-bottom{flex-direction:column}}
-  </style>
-
-
-
-  <!-- Google Analytics 4 - Google tag with AdSense Privacy & Messaging Consent Mode -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RVSC1HFDM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){window.dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8RVSC1HFDM');
-  </script>
-
+  <script defer src="javascript/utils.js"></script>
+  <script defer src="javascript/tools.js"></script>
+  <script defer src="javascript/navigation.js"></script>
+  <script defer src="javascript/upload.js"></script>
+  <script defer src="javascript/consent.js"></script>
+  <script defer src="javascript/ads.js"></script>
+  <script defer src="javascript/seo.js"></script>
+  <script defer src="javascript/main.js"></script>
 </head>
+<body data-page="home" data-root="">
+  <noscript><p class="notice">FotoPerfecta’s tools need JavaScript. Please turn on JavaScript in your browser to use them.</p></noscript>
 
-<body class="premium-home bg-slate-50 text-slate-800">
+  <div id="site-header"></div>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="h-[76px] flex items-center justify-between">
+  <main id="main">
 
-        <a href="/" class="flex items-center gap-3">
-          <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600 flex items-center justify-center shadow-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="3"/>
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M7 5l1.5-2h7L17 5"/>
-              <path d="M19 8h.01"/>
-            </svg>
-            <div class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></div>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-bg" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span></div>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow"><span data-icon="zap" data-size="14" aria-hidden="true"></span>Free Tools. Perfect Results.</span>
+              <h1 id="hero-title">Everything You Need to Work With <span class="hl">Files</span></h1>
+              <p class="lead">Compress, resize, convert, edit and manage your images, PDFs and documents — all in one place.</p>
+
+              <form class="search" role="search" data-fp-search autocomplete="off">
+                <div class="search-box">
+                  <span data-icon="search" data-size="20" aria-hidden="true"></span>
+                  <input type="search" name="q" placeholder="Search for any tool..." aria-label="Search for any tool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hero-search-results">
+                  <button class="btn btn-primary btn-sm" type="submit">Search</button>
+                </div>
+                <div class="search-results" id="hero-search-results" role="listbox" aria-label="Matching tools" hidden></div>
+              </form>
+
+              <div class="hero-popular">
+                <span class="label">Popular:</span>
+                <div class="chips" data-fp-render="chips" data-limit="6"></div>
+              </div>
+            </div>
+
+            <div class="hero-upload">
+              <div class="hero-upload-stage">
+                <span class="float-chip fc-1" aria-hidden="true">PDF</span>
+                <span class="float-chip fc-2" aria-hidden="true">JPG</span>
+                <span class="float-chip fc-3" aria-hidden="true">ZIP</span>
+                <div data-fp-upload data-kinds="any" data-multiple="true" data-suggest="#home-suggest"></div>
+              </div>
+              <div class="suggest" id="home-suggest" aria-live="polite" hidden></div>
+            </div>
           </div>
 
-          <div class="flex flex-col">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
-              Foto<span class="text-indigo-600">Perfecta</span>
-            </span>
-            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-500">
-              Editor y Compresor de Fotos
-            </span>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-7">
-          <a href="#herramienta" class="text-sm font-semibold text-slate-600 hover:text-indigo-600">Editor de fotografías</a>
-          <a href="#instrucciones" class="text-sm font-semibold text-slate-600 hover:text-indigo-600">Cómo funciona</a>
-          <a href="#preguntas" class="text-sm font-semibold text-slate-600 hover:text-indigo-600">Preguntas frecuentes</a>
-        </nav>
-
-        <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-100">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-xs font-bold text-emerald-700">100 % Gratis</span>
+          <div class="hero-cats" data-fp-render="cat-tiles"></div>
         </div>
-
-      </div>
-    </div>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5790048154202416"
-    crossorigin="anonymous"></script>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 py-9 sm:px-6">
-
-    <!-- INTRODUCTION -->
-    <section class="premium-hero text-center mb-9">
-      <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold mb-4">
-        ✦ HERRAMIENTA GRATUITA EN LÍNEA
-      </div>
-
-      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
-        Compresor de Imágenes y Editor de Fotos para Pasaporte Gratis
-      </h1>
-
-      <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
-        Recorta, ajusta y comprime tus fotografías al tamaño que necesitas.
-        Prepara imágenes para pasaporte, documentos de identidad y carnés
-        de manera rápida, sencilla y segura.
-      </p>
-
-      <div class="flex flex-wrap justify-center gap-4 mt-5 text-xs text-slate-500">
-        <span>✓ Sin registro</span>
-        <span>✓ Sin marcas de agua</span>
-        <span>✓ Procesamiento local</span>
       </div>
     </section>
 
+    <div class="container"><div class="ad-slot" data-fp-ad="home-top"></div></div>
 
-    <!-- VISUAL EXPLAINER -->
-    <section class="fp-showcase" aria-labelledby="fp-showcase-title">
-      <div class="fp-showcase-heading">
-        <span class="fp-eyebrow">PREPARA TU FOTO EN UN SOLO LUGAR</span>
-        <h2 id="fp-showcase-title">De una imagen normal a una foto lista para tu trámite</h2>
-        <p>Descubre qué puedes hacer con FotoPerfecta antes de empezar.</p>
-      </div>
-      <div class="fp-showcase-grid">
-        <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-upload fp-real-photo">
-            <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=900"
-                 alt="Ejemplo de retrato original para preparar una fotografía de documento" loading="lazy" decoding="async">
-            <span class="fp-photo-label">FOTOGRAFÍA ORIGINAL</span>
-            <span class="fp-upload-mark">＋</span>
-          </div>
-          <div class="fp-showcase-copy">
-            <span class="fp-step">01 · SUBIR</span>
-            <h3>Elige tu fotografía</h3>
-            <p>Sube un retrato desde tu móvil u ordenador para empezar a prepararlo.</p>
-          </div>
-        </article>
-        <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-adjust fp-real-photo">
-            <div class="fp-real-crop-frame">
-              <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=900"
-                   alt="Retrato real dentro de un marco de proporción para foto de identificación" loading="lazy" decoding="async">
-              <span class="fp-crop-guide"></span>
-            </div>
-            <span class="fp-visual-chip">35 × 45 mm</span>
-          </div>
-          <div class="fp-showcase-copy">
-            <span class="fp-step">02 · AJUSTAR</span>
-            <h3>Adapta tamaño y encuadre</h3>
-            <p>Elige una proporción, mueve la imagen y utiliza el zoom para ajustar la posición.</p>
-          </div>
-        </article>
-        <article class="fp-showcase-card">
-          <div class="fp-visual fp-visual-export fp-real-photo">
-            <div class="fp-real-export">
-              <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=420"
-                   alt="Ejemplo de fotografía preparada y comprimida para descargar" loading="lazy" decoding="async">
-              <div class="fp-real-export-info"><b>Ejemplo de archivo</b><span>JPG o PNG · salida ilustrativa</span></div>
-              <span class="fp-download-symbol">↓</span>
-            </div>
-          </div>
-          <div class="fp-showcase-copy">
-            <span class="fp-step">03 · DESCARGAR</span>
-            <h3>Comprime y guarda</h3>
-            <p>Sube un formato compatible con tu navegador y descarga el resultado en JPG o PNG, según los requisitos de tu formulario.</p>
-          </div>
-        </article>
-      </div>
-      <p class="fp-showcase-note">Las fotografías son ejemplos ilustrativos; no muestran un resultado real generado a partir de tu archivo. Comprueba siempre los requisitos oficiales de tu documento antes de enviar la fotografía.</p>
-    </section>
-
-    <!-- MAIN TOOL -->
-    <section id="herramienta" class="premium-workspace grid lg:grid-cols-2 gap-6">
-
-      <!-- LEFT COLUMN -->
-      <div class="premium-panel bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
-
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">01</div>
+    <!-- POPULAR TOOLS -->
+    <section class="section" aria-labelledby="popular-title">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Sube tu fotografía</h2>
-            <p class="text-xs text-slate-500">Selecciona una imagen desde tu dispositivo.</p>
+            <h2 id="popular-title">Popular Tools</h2>
+            <p>Start with these everyday tools, or search above to find any other.</p>
           </div>
+          <a class="link-more" href="html/all-tools.html">View all tools <span data-icon="arrowRight" data-size="16" aria-hidden="true"></span></a>
         </div>
-
-        <!-- UPLOAD AREA -->
-        <div id="dropZone" class="drop-zone rounded-2xl p-8 text-center cursor-pointer hover:bg-slate-50">
-
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-violet-100 flex items-center justify-center mx-auto mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 16V4"/>
-              <path d="m7 9 5-5 5 5"/>
-              <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
-            </svg>
-          </div>
-
-          <h3 class="font-bold text-slate-800 text-lg">Arrastra y suelta tu fotografía</h3>
-          <p class="text-sm text-slate-400 my-2">o selecciona una imagen desde tu dispositivo</p>
-
-          <button id="selectPhotoBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-md transition">
-            Seleccionar fotografía
-          </button>
-
-          <p class="text-xs text-slate-400 mt-4">
-            Entrada: JPG, PNG, WebP, GIF, BMP, AVIF y, según el navegador, HEIC/HEIF o TIFF · Máximo 20 MB y 25 megapíxeles
-          </p>
-
-          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" class="hidden">
-        </div>
-
-        <!-- FILE INFORMATION -->
-        <div id="fileInfo" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-xl">🖼️</div>
-
-            <div class="min-w-0 flex-1">
-              <p id="fileName" class="font-semibold text-sm text-slate-800 break-all"></p>
-              <p id="fileSize" class="text-xs text-slate-500 mt-1"></p>
-            </div>
-
-            <button id="removeImageBtn" type="button" class="text-xs font-semibold text-red-500 hover:text-red-700">
-              Eliminar
-            </button>
-          </div>
-        </div>
-
-        <!-- IMAGE PREVIEW -->
-        <div class="mt-7">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-slate-900">Vista previa de la fotografía</h3>
-            <span class="text-xs text-indigo-600 font-semibold">Vista en tiempo real</span>
-          </div>
-
-          <div class="bg-slate-100 rounded-2xl min-h-72 flex items-center justify-center p-5 overflow-hidden">
-            <div id="previewPlaceholder" class="text-center text-slate-400">
-              <div class="text-5xl mb-3">👤</div>
-              <p class="font-medium">Tu fotografía aparecerá aquí</p>
-              <p class="text-xs mt-1">Primero selecciona una imagen.</p>
-            </div>
-            <canvas id="previewCanvas" class="hidden rounded-lg shadow-lg"></canvas>
-          </div>
-
-          <p class="text-xs text-slate-400 mt-3 text-center">
-            La imagen original no se modifica.
-          </p>
-        </div>
-
+        <div class="grid grid-auto" data-fp-render="popular" data-limit="8"></div>
       </div>
+    </section>
 
-      <!-- RIGHT COLUMN -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+    <!-- RECENTLY USED + RELATED -->
+    <section class="section-tight" aria-label="Recently used and related tools">
+      <div class="container two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Recently Used Tools</h2>
+            <button type="button" class="btn btn-outline btn-sm" data-fp-clear-recent hidden>Clear</button>
+          </div>
+          <div data-fp-render="recent"></div>
+        </div>
+        <div class="card">
+          <h2>Related Tools</h2>
+          <p class="hint">Tools that work well together.</p>
+          <div class="combo">
+            <h3>Get photos ready to share</h3>
+            <div class="chips">
+              <a class="chip" href="html/image-resizer.html">Image Resizer</a>
+              <a class="chip" href="html/image-compressor.html">Image Compressor</a>
+              <a class="chip" href="html/exif-remover.html">EXIF Remover</a>
+            </div>
+          </div>
+          <div class="combo">
+            <h3>Work with PDF files</h3>
+            <div class="chips">
+              <a class="chip" href="html/merge-pdf.html">Merge PDF</a>
+              <a class="chip" href="html/split-pdf.html">Split PDF</a>
+              <a class="chip" href="html/pdf-compressor.html">PDF Compressor</a>
+            </div>
+          </div>
+          <div class="combo">
+            <h3>Send many files at once</h3>
+            <div class="chips">
+              <a class="chip" href="html/create-zip.html">Create ZIP</a>
+              <a class="chip" href="html/file-renamer.html">File Renamer</a>
+              <a class="chip" href="html/zip-extractor.html">ZIP Extractor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold">02</div>
+    <!-- TOOL CATEGORIES -->
+    <section class="section cat-section" id="image-tools" aria-label="Image tools">
+      <div class="container" data-fp-render="category-section" data-cat="image" data-limit="6"></div>
+    </section>
+    <section class="section cat-section band" id="pdf-tools" aria-label="PDF tools">
+      <div class="container" data-fp-render="category-section" data-cat="pdf" data-limit="6"></div>
+    </section>
+    <section class="section cat-section" id="file-converters" aria-label="File converter tools">
+      <div class="container" data-fp-render="category-section" data-cat="converter" data-limit="6"></div>
+    </section>
+    <section class="section cat-section band" id="file-management" aria-label="File management tools">
+      <div class="container" data-fp-render="category-section" data-cat="files" data-limit="6"></div>
+    </section>
+    <section class="section cat-section" id="other-tools" aria-label="Other useful tools">
+      <div class="container" data-fp-render="category-section" data-cat="other" data-limit="6"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section band" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head center">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Configura tu fotografía</h2>
-            <p class="text-xs text-slate-500">Selecciona las dimensiones y el tamaño del archivo.</p>
+            <h2 id="how-title">How It Works</h2>
+            <p>Three simple steps from your file to a finished result.</p>
           </div>
         </div>
-
-        <!-- PHOTO SIZE -->
-        <div>
-          <label class="font-bold text-sm text-slate-800 block mb-3">
-            Seleccionar tamaño de fotografía
-          </label>
-
-          <div class="grid gap-3">
-
-            <button type="button" class="preset active border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="0.7777778" data-name="Pasaporte estándar">
-              <div class="flex justify-between items-center">
-                <div>
-                  <p class="font-bold text-sm">Pasaporte estándar</p>
-                  <p class="text-xs text-slate-500 mt-1">35 × 45 mm</p>
-                </div>
-                <div class="w-8 h-10 border-2 border-current rounded-sm flex items-center justify-center"><span class="text-lg">👤</span></div>
-              </div>
-            </button>
-
-            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="1" data-name="Formato cuadrado">
-              <div class="flex justify-between items-center">
-                <div>
-                  <p class="font-bold text-sm">Formato cuadrado</p>
-                  <p class="text-xs text-slate-500 mt-1">Proporción 1:1 · comprueba las medidas oficiales</p>
-                </div>
-                <div class="w-9 h-9 border-2 border-current rounded-sm flex items-center justify-center"><span class="text-lg">👤</span></div>
-              </div>
-            </button>
-
-            <button type="button" class="preset border-2 border-slate-200 rounded-xl p-4 text-left" data-ratio="0.75" data-name="Fotografía de cédula o carné">
-              <div class="flex justify-between items-center">
-                <div>
-                  <p class="font-bold text-sm">Fotografía de cédula o carné</p>
-                  <p class="text-xs text-slate-500 mt-1">30 × 40 mm</p>
-                </div>
-                <div class="w-8 h-10 border-2 border-current rounded-sm flex items-center justify-center"><span class="text-lg">👤</span></div>
-              </div>
-            </button>
-
-          </div>
-        </div>
-
-        <!-- MANUAL IMAGE ADJUSTMENT -->
-        <div class="mt-7 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <label for="zoomSlider" class="font-bold text-sm text-slate-800">
-              Ajuste manual de fotografía
-            </label>
-            <button id="resetAdjustmentsBtn" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">
-              Restablecer
-            </button>
-          </div>
-          <label for="zoomSlider" class="block text-xs font-semibold text-slate-600 mb-2">
-            Zoom: <span id="zoomValue">100 %</span>
-          </label>
-          <input type="range" id="zoomSlider" min="1" max="3" step="0.01" value="1" class="w-full">
-          <div class="flex justify-between text-xs text-slate-400 mt-1">
-            <span>Mostrar toda la foto</span>
-            <span>Acercar</span>
-          </div>
-          <label for="positionSlider" class="font-semibold text-xs text-slate-600 block mt-4 mb-2">
-            Posición vertical
-          </label>
-          <input type="range" id="positionSlider" min="0" max="100" value="50" class="w-full">
-          <div class="flex justify-between text-xs text-slate-400 mt-1">
-            <span>Arriba</span>
-            <span>Centro</span>
-            <span>Abajo</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-3">
-            Arrastra la fotografía dentro del marco para moverla. Usa el zoom para acercar o alejar. Al iniciar, la foto completa se ajusta sin recortarse; si necesitas conservarla completa, mantén el zoom en 100 %.
-          </p>
-        </div>
-
-        <!-- COMPRESSION -->
-        <div class="mt-7">
-          <label for="targetSize" class="font-bold text-sm text-slate-800 block mb-3">
-            Seleccionar tamaño máximo del archivo
-          </label>
-          <select id="targetSize" class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="50">Menos de 50 KB</option>
-            <option value="100" selected>Menos de 100 KB</option>
-            <option value="200">Menos de 200 KB</option>
-          </select>
-          <p class="text-xs text-slate-400 mt-2">
-            La herramienta intentará reducir el archivo hasta alcanzar el límite seleccionado.
-          </p>
-        </div>
-
-        <!-- FORMAT -->
-        <div class="mt-6">
-          <label for="outputFormat" class="font-bold text-sm text-slate-800 block mb-3">
-            Seleccionar formato de descarga
-          </label>
-          <select id="outputFormat" class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="image/jpeg" selected>JPG – Calidad optimizada</option>
-            <option value="image/png">PNG – Calidad sin pérdida</option>
-          </select>
-        </div>
-
-        <!-- DOWNLOAD BUTTON -->
-        <button id="downloadBtn" type="button" disabled class="w-full mt-8 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-lg transition">
-          <span id="buttonText">↓ Comprimir y descargar</span>
-        </button>
-
-        <p id="status" role="status" aria-live="polite" class="text-sm text-center mt-4 text-slate-500"></p>
-
-        <!-- RESULT -->
-        <div id="resultInfo" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
-          <div class="flex gap-2 items-center">
-            <span class="text-xl">✓</span>
-            <p class="font-bold text-emerald-800">¡Fotografía procesada correctamente!</p>
-          </div>
-          <p id="resultDetails" class="text-sm text-emerald-700 mt-2"></p>
-        </div>
-
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <span class="tool-icon xl" data-icon="upload" data-size="30" aria-hidden="true"></span>
+            <h3>Upload Your Files</h3>
+            <p>Drag and drop files or choose them from your device. Many tools accept several files at once.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <span class="tool-icon xl" data-icon="grid-placeholder" data-size="30" aria-hidden="true"></span>
+            <h3>Select Your Tool</h3>
+            <p>Pick a tool from the lists or use the search bar. Every tool has its own simple page.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <span class="tool-icon xl" data-icon="download" data-size="30" aria-hidden="true"></span>
+            <h3>Download Your Results</h3>
+            <p>Preview the result, then download single files or, for batch jobs, a ZIP archive.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- INSTRUCTIONS -->
-    <section id="instrucciones" class="mt-10 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl font-extrabold text-slate-900">¿Cómo utilizar esta herramienta?</h2>
-        <p class="text-sm text-slate-500 mt-2">Prepara tu fotografía en cuatro sencillos pasos.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
-        <div>
-          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl mb-4">📤</div>
-          <h3 class="font-bold text-slate-900">1. Sube tu fotografía</h3>
-          <p class="text-sm text-slate-500 mt-2 leading-relaxed">Selecciona una imagen desde tu ordenador, teléfono móvil o tableta.</p>
+    <!-- WHY CHOOSE -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <h2 id="why-title">Why Choose FotoPerfecta</h2>
+            <p>A clean, honest toolbox built around your files and your privacy.</p>
+          </div>
         </div>
-
-        <div>
-          <div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center text-2xl mb-4">📐</div>
-          <h3 class="font-bold text-slate-900">2. Selecciona el tamaño</h3>
-          <p class="text-sm text-slate-500 mt-2 leading-relaxed">Elige las dimensiones correspondientes a tu pasaporte, documento de identidad o carné.</p>
-        </div>
-
-        <div>
-          <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-2xl mb-4">⚙️</div>
-          <h3 class="font-bold text-slate-900">3. Comprime la fotografía</h3>
-          <p class="text-sm text-slate-500 mt-2 leading-relaxed">Selecciona el tamaño máximo permitido y el formato de imagen que necesitas.</p>
-        </div>
-
-        <div>
-          <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-2xl mb-4">⬇️</div>
-          <h3 class="font-bold text-slate-900">4. Descarga tu fotografía</h3>
-          <p class="text-sm text-slate-500 mt-2 leading-relaxed">Pulsa el botón de descarga y guarda la imagen optimizada en tu dispositivo.</p>
+        <div class="features">
+          <div class="feature"><span class="tool-icon" data-icon="star" data-size="24" aria-hidden="true"></span><h3>Free Online Tools</h3><p>Use the tools without paying or creating an account.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="check" data-size="24" aria-hidden="true"></span><h3>Easy to Use</h3><p>The same clear upload-and-go layout on every tool page.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="shield" data-size="24" aria-hidden="true"></span><h3>Secure File Processing</h3><p>Files are checked for type and size first, and most tools never send them to a server.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="zap" data-size="24" aria-hidden="true"></span><h3>Fast Results</h3><p>Browser-based tools start working right away, with no upload wait.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="globe" data-size="24" aria-hidden="true"></span><h3>No Complicated Installation</h3><p>Everything runs in your web browser on Windows, macOS, Linux, Android and iOS.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="layers" data-size="24" aria-hidden="true"></span><h3>Batch Processing</h3><p>Many tools accept several files and offer a ZIP download.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="phone" data-size="24" aria-hidden="true"></span><h3>Mobile Friendly</h3><p>A responsive design that works on phones, tablets and computers.</p></div>
+          <div class="feature"><span class="tool-icon" data-icon="lock" data-size="24" aria-hidden="true"></span><h3>Privacy Focused</h3><p>Browser-based tools keep files on your device. Tools that need a server are clearly marked.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- TIPS -->
-    <section class="mt-8 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 md:p-8 text-white">
-      <h2 class="text-xl font-bold mb-4">Consejos para obtener una buena fotografía</h2>
-      <div class="grid sm:grid-cols-2 gap-4 text-sm text-indigo-50">
-        <p>✓ Utiliza una fotografía reciente y nítida.</p>
-        <p>✓ Mantén el rostro completamente visible.</p>
-        <p>✓ Procura utilizar un fondo blanco o claro y uniforme.</p>
-        <p>✓ Evita las sombras sobre el rostro y el fondo.</p>
-        <p>✓ Mantén una expresión facial natural.</p>
-        <p>✓ Comprueba las dimensiones exigidas por la institución.</p>
-      </div>
-    </section>
+    <div class="container"><div class="ad-slot" data-fp-ad="home-middle"></div></div>
 
-
-    <!-- PHOTO PREPARATION DETAILS -->
-    <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-4">Antes de preparar tu fotografía</h2>
-      <p class="text-sm text-slate-600 leading-relaxed mb-4">Los requisitos de una fotografía para pasaporte, visado, carné o formulario no son iguales en todos los países ni en todas las instituciones. Antes de editar, consulta la página oficial del trámite y anota las dimensiones, el formato permitido, el peso máximo y las reglas de fondo y encuadre.</p>
-      <div class="grid md:grid-cols-2 gap-5">
-        <div><h3 class="font-bold text-slate-900 mb-2">Proporción y tamaño físico</h3><p class="text-sm text-slate-600 leading-relaxed">Los presets de esta herramienta ajustan la proporción del recorte. No establecen por sí solos un tamaño físico de impresión ni garantizan metadatos DPI/PPI. Si el formulario exige píxeles concretos o una resolución de impresión, comprueba esos datos por separado.</p></div>
-        <div><h3 class="font-bold text-slate-900 mb-2">Calidad y peso del archivo</h3><p class="text-sm text-slate-600 leading-relaxed">Reducir demasiado un JPG puede suavizar detalles del rostro. Utiliza el límite de peso solicitado, elige un formato aceptado y revisa el archivo descargado antes de subirlo. Si el editor no alcanza el límite, no asumas que el resultado cumple el requisito.</p></div>
-      </div>
-      <p class="text-sm text-slate-600 mt-4">Consulta nuestras <a class="text-indigo-600 font-semibold underline" href="/guias.html">guías prácticas de fotografía</a> para conocer la diferencia entre milímetros, píxeles y DPI, cómo preparar la iluminación y cómo revisar un archivo.</p>
+    <!-- ALL TOOLS PANEL (shared on every page) -->
+    <section class="section-tight" id="all-tools-section" aria-label="All tools">
+      <div class="container" data-fp-render="all-tools"></div>
     </section>
 
     <!-- FAQ -->
-    <section id="preguntas" class="mt-12 mb-10">
-      <div class="text-center mb-7">
-        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Preguntas frecuentes</h2>
-        <p class="text-slate-500 text-sm mt-2">Resolvemos tus dudas sobre la edición y compresión de fotografías.</p>
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <p>Quick answers to the questions we hear most.</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is FotoPerfecta really free?</summary>
+            <p>Yes. The tools on FotoPerfecta are free to use. The site may show advertising to help cover running costs.</p>
+          </details>
+          <details>
+            <summary>Are my files uploaded to a server?</summary>
+            <p>Most tools run entirely in your browser, so your files stay on your device. A few tools are marked “Needs server” because they cannot be done accurately in a browser; those are clearly labelled and explained on their page and in the Privacy Policy.</p>
+          </details>
+          <details>
+            <summary>Which file formats are supported?</summary>
+            <p>Images (JPG, PNG, WebP, GIF, BMP, SVG, TIFF, HEIC), PDF, Word, Excel, PowerPoint, text, HTML and ZIP. Each tool page lists exactly what that tool supports.</p>
+          </details>
+          <details>
+            <summary>Is there a file size limit?</summary>
+            <p>Files can be up to 50 MB each by default. Very large files also depend on the memory of your device, because browser tools use your own computer or phone.</p>
+          </details>
+          <details>
+            <summary>Can I process many files at once?</summary>
+            <p>Many tools accept several files, and the bulk tools let you download all results together as a ZIP archive.</p>
+          </details>
+          <details>
+            <summary>Why are some tools marked “Needs server” or “AI model”?</summary>
+            <p>Some jobs, such as converting Word to PDF or removing a background, cannot be done accurately inside a browser alone. We label them honestly instead of pretending they work everywhere.</p>
+          </details>
+        </div>
       </div>
+    </section>
 
-      <div class="space-y-3">
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Qué tamaño debe tener una fotografía para pasaporte?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Las dimensiones dependen del país y de la institución que solicita la fotografía. Algunos formatos habituales son 35 × 45 mm y 51 × 51 mm (2 × 2 pulgadas) para el pasaporte de Estados Unidos. Comprueba siempre los requisitos oficiales antes de presentar tu fotografía.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Cuál es el fondo adecuado para una fotografía de pasaporte?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Generalmente se solicita un fondo blanco o de color claro, uniforme y sin elementos que distraigan. Los requisitos exactos pueden variar según el país.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Cómo puedo reducir una fotografía a menos de 50 KB?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Sube tu fotografía, selecciona las dimensiones deseadas y elige la opción «Menos de 50 KB». Después, pulsa «Comprimir y descargar». La herramienta ajustará la calidad y, cuando sea necesario, las dimensiones en píxeles para intentar alcanzar el tamaño solicitado.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Qué formatos de fotografía puedo subir?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Puedes intentar cargar JPG/JPEG, PNG, WebP, GIF, BMP y AVIF. HEIC/HEIF y TIFF dependen del navegador y del dispositivo. GIF se procesa como imagen fija. Si un archivo no se puede abrir, conviértelo a JPG o PNG. La descarga final está disponible en JPG o PNG.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Se envían mis fotografías a algún servidor?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Las fotografías se procesan localmente en tu navegador mediante HTML5 Canvas. Este código no envía la imagen seleccionada a nuestro servidor para editarla o comprimirla. Los servicios externos, incluida la publicidad, pueden tratar datos técnicos o utilizar cookies; consulta nuestra Política de privacidad.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿La herramienta garantiza que mi fotografía sea aceptada?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            No se puede garantizar la aceptación. Algunas autoridades, como el Departamento de Estado de EE. UU., exigen una fotografía original sin ediciones digitales. Otras instituciones pueden tener reglas distintas. Comprueba las instrucciones oficiales del país y del trámite antes de utilizar una imagen editada.
-          </p>
-        </details>
-
-        <details class="bg-white border border-slate-200 rounded-xl p-5">
-          <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between gap-3">
-            ¿Puedo utilizar esta herramienta desde mi teléfono móvil?
-            <span class="faq-icon text-indigo-600 text-xl">⌄</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-            Sí. La herramienta está diseñada para funcionar en teléfonos móviles, tabletas y ordenadores con un navegador moderno.
-          </p>
-        </details>
-
+    <!-- GUIDES -->
+    <section class="section band" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="guides-title">Latest Guides</h2>
+            <p>Short, practical guides for getting the most from your files.</p>
+          </div>
+          <a class="link-more" href="html/blog.html">All guides <span data-icon="arrowRight" data-size="16" aria-hidden="true"></span></a>
+        </div>
+        <div class="posts">
+          <a class="post-card" href="html/blog.html#compress-images">
+            <span class="post-cover" data-icon="shrink" data-size="40" aria-hidden="true"></span>
+            <span class="post-body"><h3>How to compress an image without losing quality</h3><p>Pick the right format and quality setting to shrink photos for email, forms and websites.</p><span class="tool-open">Read guide <span data-icon="arrowRight" data-size="16" aria-hidden="true"></span></span></span>
+          </a>
+          <a class="post-card" href="html/blog.html#merge-pdf">
+            <span class="post-cover" data-icon="merge" data-size="40" aria-hidden="true"></span>
+            <span class="post-body"><h3>How to merge PDF files in three steps</h3><p>Combine several PDFs into one tidy document and put the pages in the right order.</p><span class="tool-open">Read guide <span data-icon="arrowRight" data-size="16" aria-hidden="true"></span></span></span>
+          </a>
+          <a class="post-card" href="html/blog.html#image-formats">
+            <span class="post-cover" data-icon="image" data-size="40" aria-hidden="true"></span>
+            <span class="post-body"><h3>JPG, PNG or WebP: which image format should you use?</h3><p>A plain-language comparison to help you choose the best format for each job.</p><span class="tool-open">Read guide <span data-icon="arrowRight" data-size="16" aria-hidden="true"></span></span></span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-
-  <!-- PROFESSIONAL FOOTER -->
-  <footer class="fp-footer">
-    <div class="fp-footer-inner">
-      <div class="fp-footer-top">
-        <div class="fp-footer-brand">
-          <a href="/" class="fp-footer-brand-link" aria-label="FotoPerfecta, inicio">
-            <span class="fp-footer-brand-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="3"/>
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M7 5l1.5-2h7L17 5"/>
-                <path d="M19 8h.01"/>
-              </svg>
-              <i></i>
-            </span>
-            <span class="fp-footer-brand-copy">
-              <strong>Foto<span>Perfecta</span></strong>
-              <small>Editor y Compresor de Fotos</small>
-            </span>
-          </a>
-          <p>Prepara, ajusta y comprime fotografías para pasaportes, carnés y formularios desde tu navegador.</p>
-          <span class="fp-footer-trust"><i></i> Procesamiento local en tu dispositivo</span>
-        </div>
-        <div class="fp-footer-column">
-          <h3>Herramienta</h3>
-          <a href="#herramienta">Editor de fotografías</a>
-          <a href="#instrucciones">Cómo funciona</a>
-          <a href="#preguntas">Preguntas frecuentes</a>
-          <a href="/guias.html">Guías de fotografía</a>
-        </div>
-        <div class="fp-footer-column">
-          <h3>Qué puedes hacer</h3>
-          <a href="#herramienta">Ajustar proporciones</a>
-          <a href="#herramienta">Mover y ampliar la foto</a>
-          <a href="#herramienta">Comprimir a 50 / 100 / 200 KB</a>
-          <a href="#herramienta">Descargar JPG o PNG</a>
-        </div>
-        <div class="fp-footer-column">
-          <h3>Información</h3>
-          <a href="/about-us.html">Sobre FotoPerfecta</a>
-          <a href="/contact-us.html">Contacto</a>
-          <a href="/privacy-policy.html">Privacidad</a>
-          <a href="/cookie-policy.html">Cookies</a>
-          <a href="/terms-and-conditions.html">Términos y condiciones</a>
-          <a href="/disclaimer.html">Descargo de responsabilidad</a>
-        </div>
-      </div>
-      <div class="fp-footer-bottom">
-        <span>© <span id="year"></span> FotoPerfecta. Todos los derechos reservados.</span>
-        <span>Herramienta gratuita · Sin registro · Sin marcas de agua</span>
-      </div>
-      <p class="fp-footer-disclaimer">FotoPerfecta es un proyecto independiente y no está afiliado a organismos gubernamentales. La aceptación de una fotografía depende de los requisitos de cada institución.</p>
-    </div>
-  </footer>
-
-  <!-- JAVASCRIPT -->
-    <script src="./js/app.js" defer></script>
-
+  <div id="site-footer"></div>
 </body>
 </html>
