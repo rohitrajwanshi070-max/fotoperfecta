@@ -122,7 +122,7 @@
   t('background-remover', 'Background Remover', 'image', 'eraser', 'a', ['image'], 'Remove image backgrounds using an AI model.');
   t('image-rotator', 'Image Rotator', 'image', 'rotate', 'b', ['image'], 'Rotate images by 90°, 180° or a custom angle.');
   t('image-flipper', 'Image Flipper', 'image', 'flip', 'b', ['image'], 'Flip images horizontally or vertically.');
-  t('image-editor', 'Image Editor', 'image', 'edit', 'b', ['image'], 'Adjust, crop, rotate and annotate your images.');
+  t('image-editor', 'Image Editor', 'image', 'edit', 'b', ['image'], 'Adjust colors, rotate, flip and add text to your images.');
   t('photo-enhancer', 'Photo Enhancer', 'image', 'sparkles', 'b', ['image'], 'Improve brightness, contrast, color and sharpness.');
   t('passport-photo-maker', 'Passport Photo Maker', 'image', 'user', 'b', ['image'], 'Make passport and ID photos in standard sizes.');
   t('bulk-image-compressor', 'Bulk Image Compressor', 'image', 'layers', 'b', ['image'], 'Compress many images at once and download a ZIP.');

@@ -291,6 +291,7 @@
         return '<li class="file-item"><span class="file-ico">' + FP.icon(k === 'image' ? 'image' : k === 'zip' ? 'archive' : 'fileText', 20) + '</span>' +
           '<span class="name" title="' + FP.esc(f.name) + '">' + FP.esc(f.name) + '</span>' +
           '<span class="meta">' + FP.formatBytes(f.size) + '</span>' +
+          (opts.reorder && files.length > 1 ? '<button type="button" class="icon-btn icon-btn-sm" data-act="up" data-idx="' + i + '" aria-label="Move ' + FP.esc(f.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>' + FP.icon('chevDown', 16, 'i-flip') + '</button><button type="button" class="icon-btn icon-btn-sm" data-act="down" data-idx="' + i + '" aria-label="Move ' + FP.esc(f.name) + ' down"' + (i === files.length - 1 ? ' disabled' : '') + '>' + FP.icon('chevDown', 16) + '</button>' : '') +
           '<button type="button" class="icon-btn icon-btn-sm" data-act="remove" data-idx="' + i + '" aria-label="Remove ' + FP.esc(f.name) + ' from the list">' + FP.icon('x', 16) + '</button></li>';
       }).join('');
       actions.hidden = !files.length;
@@ -367,6 +368,16 @@
       if (!b || !root.contains(b)) return;
       var act = b.getAttribute('data-act');
       if (act === 'menu') { menu.hidden ? openMenu() : closeMenu(true); return; }
+            if (act === 'up' || act === 'down') {
+        var from = +b.getAttribute('data-idx'), to = act === 'up' ? from - 1 : from + 1;
+        if (files[from] && files[to]) {
+          var tmp = files[from]; files[from] = files[to]; files[to] = tmp;
+          render();
+          var nb = list.querySelector('[data-act="' + act + '"][data-idx="' + to + '"]:not([disabled])') || list.querySelector('[data-idx="' + to + '"][data-act="' + (act === 'up' ? 'down' : 'up') + '"]');
+          if (nb) nb.focus();
+        }
+        return;
+      }
       if (act === 'remove') { files.splice(+b.getAttribute('data-idx'), 1); showErrors([]); render(); return; }
       if (act === 'clear') {
         FP.ui.confirm('Remove all ' + files.length + ' selected ' + (files.length === 1 ? 'file' : 'files') + ' from the list? Your original files on your device are not changed.', { title: 'Clear all files', okText: 'Clear all', danger: true }).then(function (ok) {

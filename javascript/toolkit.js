@@ -3,6 +3,8 @@
    Shared building blocks for every tool page:
    - the standard tool layout (upload, settings, progress,
      results, before/after preview, downloads, info tables)
+   - a "stage" area for tools that need their own interactive view
+     (crop box, live editor preview)
    - phone-friendly behaviour: collapsible settings and a sticky
      action bar at the bottom of the screen
    - a small ZIP writer and CRC32 with no outside libraries
@@ -14,7 +16,25 @@
   var K = (FP.toolkit = {});
 
   K.tick = function () { return new Promise(function (r) { setTimeout(r, 16); }); };
-
+  
+  // Loads one extra script file (a library) the first time it is needed.
+  var loadedScripts = {};
+  K.loadScript = function (src, label) {
+    if (loadedScripts[src]) return loadedScripts[src];
+    loadedScripts[src] = new Promise(function (resolve, reject) {
+      var s = doc.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        delete loadedScripts[src];
+        s.remove();
+        reject(new Error('The ' + (label || 'required') + ' component could not be loaded. Check your connection. If you run this site yourself, make sure the file ' + src.replace(/^.*\/javascript\//, 'javascript/') + ' exists.'));
+      };
+      doc.head.appendChild(s);
+    });
+    return loadedScripts[src];
+  };
   // Makes "photo.jpg" unique inside a set: "photo (2).jpg"
   K.uniqueName = function (name, used) {
     var key = name.toLowerCase();
@@ -84,9 +104,10 @@
     return new Blob(parts.concat(central, [end.buffer]), { type: 'application/zip' });
   };
 
-  function copyText(text) {
+  K.copyText = copyText;
+  function copyText(text, msg) {
     if (!text) return;
-    function done() { FP.ui.toast('Details copied.', 'success', 2500); }
+    function done() { FP.ui.toast(msg || 'Details copied.', 'success', 2500); }
     function legacy() {
       var ta = doc.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'sr-only';
@@ -102,6 +123,7 @@
 
   /* ---------- Settings fields ---------- */
   function fieldHTML(f, uid) {
+    if (f.type === 'heading') return '<h3 class="settings-group" data-field="' + f.id + '">' + FP.esc(f.label) + '</h3>';
     var id = uid + '-' + f.id, h = '<div class="field" data-field="' + f.id + '">';
     if (f.type === 'checkbox') {
       h += '<label class="check" for="' + id + '"><input type="checkbox" id="' + id + '"' + (f.value ? ' checked' : '') + '><span>' + FP.esc(f.label) + '</span></label>';
@@ -112,6 +134,8 @@
         h += '<input type="range" id="' + id + '" min="' + f.min + '" max="' + f.max + '" step="' + (f.step || 1) + '" value="' + f.value + '">';
       } else if (f.type === 'number') {
         h += '<input class="input" type="number" id="' + id + '" inputmode="numeric" min="' + (f.min == null ? '' : f.min) + '" max="' + (f.max == null ? '' : f.max) + '" step="1" value="' + (f.value == null ? '' : f.value) + '" placeholder="' + FP.esc(f.placeholder || '') + '">';
+      } else if (f.type === 'text') {
+        h += '<input class="input" type="text" id="' + id + '" maxlength="' + (f.maxlength || 120) + '" value="' + FP.esc(f.value || '') + '" placeholder="' + FP.esc(f.placeholder || '') + '" autocomplete="off">';
       } else if (f.type === 'select') {
         h += '<select class="select" id="' + id + '">' + f.options.map(function (o) {
           return '<option value="' + FP.esc(o[0]) + '"' + (String(o[0]) === String(f.value) ? ' selected' : '') + '>' + FP.esc(o[1]) + '</option>';
@@ -127,17 +151,20 @@
   /* ---------- Standard tool layout ----------
      cfg: kinds, multiple, maxFiles, actionLabel, doneWord, zipName, settings[],
           run(file, settings) -> { blob, name, stats[], ... }  or  { name, info:{rows,text} },
-          onReady(ui), note, emptyText, emptyIcon, privacyNote                          */
+          onReady(ui), note, emptyText, emptyIcon, privacyNote
+     ui (given to onReady): field(id), setValue(id, v), values(), note(text), onFiles(fn),
+          onSettings(fn), files(), stage (a hidden <div> the tool can fill)                */
   K.mount = function (root, cfg) {
     var uid = 'tk' + Math.random().toString(36).slice(2, 7);
     var fields = cfg.settings || [];
-    var state = { results: [], used: {}, urls: [], busy: false, listeners: [] };
+    var state = { results: [], used: {}, urls: [], busy: false, listeners: [], setListeners: [] };
 
     root.innerHTML =
       '<div class="tool-main">' +
         '<div data-upload></div>' +
         '<div class="workspace">' +
           '<div class="work-main">' +
+            '<div class="stage" data-stage hidden></div>' +
             '<div class="empty" data-empty>' + FP.icon(cfg.emptyIcon || 'image', 32) + '<p>' + FP.esc(cfg.emptyText || 'Add your files above, check the settings, then press the button.') + '</p></div>' +
             '<div class="preview-box" data-preview hidden></div>' +
             '<div class="progress-wrap" data-progress hidden>' +
@@ -154,6 +181,7 @@
               '<form data-form novalidate>' +
                 (fields.length ? fields.map(function (f) { return fieldHTML(f, uid); }).join('') : '<p class="hint">This tool needs no settings. Add your files and press the button.</p>') +
               '</form>' +
+              (fields.length > 3 ? '<button type="button" class="btn btn-outline btn-sm" data-act="reset-settings">Reset settings</button>' : '') +
               (cfg.note ? '<p class="hint">' + FP.esc(cfg.note) + '</p>' : '') +
               '<p class="hint">' + FP.esc(cfg.privacyNote || 'Your files are processed in your browser. They are not uploaded.') + '</p>' +
             '</div>' +
@@ -169,7 +197,7 @@
     var $ = function (s) { return root.querySelector(s); };
     var form = $('[data-form]'), note = $('[data-note]'), empty = $('[data-empty]'), preview = $('[data-preview]');
     var progress = $('[data-progress]'), pBar = progress.querySelector('.progress > span'), pBox = progress.querySelector('.progress');
-    var summary = $('[data-summary]'), list = $('[data-results]'), workMain = $('.work-main');
+    var summary = $('[data-summary]'), list = $('[data-results]');
     var settings = $('[data-settings]'), stateEl = $('[data-settings-state]'), dock = $('[data-dock]');
     var processBtn = $('[data-act="process"]'), dlBtn = $('[data-act="download-all"]'), clrBtn = $('[data-act="clear-results"]');
 
@@ -189,6 +217,7 @@
     function readValues() {
       var s = {};
       fields.forEach(function (f) {
+        if (f.type === 'heading') return;
         var el = form.querySelector('#' + uid + '-' + f.id);
         if (f.type === 'checkbox') s[f.id] = el.checked;
         else if (f.type === 'range' || f.type === 'number') {
@@ -212,8 +241,22 @@
       stateEl.textContent = parts.join(' · ');
       return s;
     }
-    form.addEventListener('input', refresh);
-    form.addEventListener('change', refresh);
+    function notifySettings() {
+      var v = readValues();
+      state.setListeners.forEach(function (fn) { fn(v); });
+    }
+    function resetSettings() {
+      fields.forEach(function (f) {
+        if (f.type === 'heading') return;
+        var el = form.querySelector('#' + uid + '-' + f.id);
+        if (!el) return;
+        if (f.type === 'checkbox') el.checked = !!f.value; else el.value = f.value == null ? '' : f.value;
+      });
+      refresh();
+      notifySettings();
+    }
+    form.addEventListener('input', function () { refresh(); notifySettings(); });
+    form.addEventListener('change', function () { refresh(); notifySettings(); });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     refresh();
 
@@ -222,6 +265,7 @@
       kinds: cfg.kinds || ['image'],
       multiple: cfg.multiple !== false,
       maxFiles: cfg.maxFiles,
+      reorder: cfg.reorder,
       acceptHandoff: true,
       onChange: function (files) {
         processBtn.disabled = !files.length || state.busy;
@@ -229,6 +273,28 @@
         state.listeners.forEach(function (fn) { fn(files); });
       }
     });
+
+        /* paste pictures with Ctrl+V (used by Screenshot to PDF) */
+    if (cfg.paste) {
+      var pasted = 0;
+      doc.addEventListener('paste', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        var picked = [];
+        Array.prototype.forEach.call((e.clipboardData && e.clipboardData.items) || [], function (it) {
+          if (it.kind !== 'file' || !/^image\//.test(it.type)) return;
+          var f = it.getAsFile();
+          if (!f) return;
+          pasted++;
+          var ext = (it.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/\+.*$/, '');
+          picked.push(new File([f], 'screenshot-' + pasted + '.' + ext, { type: f.type, lastModified: Date.now() }));
+        });
+        if (!picked.length) return;
+        e.preventDefault();
+        up.add(picked);
+        FP.ui.toast(picked.length === 1 ? 'Picture pasted.' : picked.length + ' pictures pasted.', 'success', 2500);
+      });
+    }
 
     /* progress */
     function setProgress(pct, label) {
@@ -282,6 +348,7 @@
       state.urls.push(url);
       var title = r.name || file.name;
       var rows = r.info.rows.map(function (p) {
+        if (p.length === 1) return '<tr class="info-sect"><th colspan="2" scope="colgroup">' + FP.esc(p[0]) + '</th></tr>';
         return '<tr><th scope="row">' + FP.esc(p[0]) + '</th><td>' + FP.esc(p[1]) + '</td></tr>';
       }).join('');
       var card = doc.createElement('div');
@@ -367,6 +434,20 @@
       setBusy(true);
       setProgress(0, 'Starting…');
       reveal(progress, 'center');
+            if (cfg.runAll) {
+        try {
+          var batch = await cfg.runAll(files, s, function (i, name) {
+            setProgress((i / files.length) * 100, 'Adding ' + (i + 1) + ' of ' + files.length + ': ' + name);
+            return K.tick();
+          });
+          (batch.results || []).forEach(function (r) { addResult(r, files[0]); ok++; });
+          (batch.failed || []).forEach(function (f) { addError(f.file, f.error); bad++; });
+        } catch (err) {
+          addError(files[0], err);
+          bad++;
+        }
+        files = [];
+      }
       for (var i = 0; i < files.length; i++) {
         setProgress((i / files.length) * 100, 'Processing ' + (i + 1) + ' of ' + files.length + ': ' + files[i].name);
         await K.tick();
@@ -397,7 +478,7 @@
         clrBtn.hidden = false;
         FP.ui.toast('No files could be processed. See the messages below.', 'error');
       }
-      reveal(workMain, 'start');
+      reveal(!preview.hidden ? preview : list, 'start');
     }
 
     async function downloadAll(btn) {
@@ -425,6 +506,7 @@
       else if (act === 'preview') showImage(idx);
       else if (act === 'copy-info') copyText(card && card._text);
       else if (act === 'download-all') downloadAll(b);
+      else if (act === 'reset-settings') resetSettings();
       else if (act === 'clear-results') {
         if (!list.children.length) { clearResults(); return; }
         FP.ui.confirm('Remove all results from this page? You can process your files again afterwards.', { title: 'Clear results', okText: 'Clear results', danger: true }).then(function (ok) { if (ok) clearResults(); });
@@ -443,7 +525,9 @@
       values: readValues,
       note: function (t) { note.hidden = !t; note.textContent = t || ''; },
       onFiles: function (fn) { state.listeners.push(fn); },
-      files: function () { return up.getFiles(); }
+      onSettings: function (fn) { state.setListeners.push(fn); },
+      files: function () { return up.getFiles(); },
+      stage: $('[data-stage]')
     };
     if (cfg.onReady) cfg.onReady(ui);
 
